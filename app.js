@@ -112,6 +112,10 @@ function filteredPublications() {
 }
 
 function heroPublications() {
+  const featured = state.publications.find((publication) => publication.featured);
+  if (featured) {
+    return [featured];
+  }
   const items = sortPublications(state.publications).filter((publication) => publication.imagePath);
   return items.length ? [items[0]] : [];
 }

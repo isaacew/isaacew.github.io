@@ -1,5 +1,23 @@
 [
   {
+    "id": "weintraub2027cooperative",
+    "slug": "weintraub2027cooperative",
+    "title": "The Cooperative Forward Pass",
+    "authors": [
+      "Isaac Weintraub",
+      "Alexander Von Moll",
+      "Eloy Garcia",
+      "Thomas Chapman"
+    ],
+    "year": 2027,
+    "venue": "AIAA SCITECH 2027 Forum (Accepted)",
+    "abstract": "This work presents a trajectory-optimization framework for a coordinated two-phase relay in a competitive sports environment. A ball is first passed to a moving teammate, who then redirects it to intercept a runner whose constant-velocity motion is fixed. The framework models the three agents with simple planar motion and examines four objectives: reducing runner travel, ball travel, relay-induced directional change, and teammate travel. Optimal control theory is first used to show that, for the distance-based objectives, optimal agent paths are straight-line segments coupled through the relay geometry. For the directional-change objective, constant headings are assumed in each phase so that curved paths cannot drive the turning cost to zero. Using Cartesian-oval and collision-triangle constructions, the coupled relay problem is reduced to a smooth one-dimensional optimization over the teammate's heading. Analytical conditions and numerical simulations are then used to examine how each objective changes the timing, relay location, and distribution of motion among the agents. The resulting solution strategies provide a foundation for studying cooperative guidance, dynamic task allocation, and multi-agent handoff problems.",
+    "pdfPath": "pdfs/public/publications/weintraub2027cooperative/paper.pdf",
+    "imagePath": "images/public/publications/weintraub2027cooperative/feature.png",
+    "featured": true,
+    "source": "public"
+  },
+  {
     "id": "wolek2026sequential",
     "slug": "wolek2026sequential",
     "title": "Sequential Path Planning with a Multi-Vehicle Team Through Uncertain Risk Regions",

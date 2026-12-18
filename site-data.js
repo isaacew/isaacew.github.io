@@ -1,7 +1,7 @@
 export const profile = {
   fullName: 'Isaac Weintraub',
   title: 'Mission Autonomy Technical Lead',
-  institute: 'AFRL/RAMT, Mission Autonomy Branch, Air Warfare Directorate',
+  institute: 'Mission Autonomy Branch, Air Warfare Directorate, Air Force Research Laboratory',
   summary:
     'Mission Autonomy Technical Lead in AFRL/RAMT (Mission Autonomy Branch, Air Warfare Directorate). Research portfolio spanning pursuit-evasion differential games, multi-agent autonomy, guidance and control, and flight-tested autonomous systems.',
   cvPath: 'pdfs/content/cv/Isaac Weintraub CV.pdf',
