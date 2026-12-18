@@ -1,9 +1,9 @@
 export const profile = {
   fullName: 'Isaac Weintraub',
-  title: 'Senior Electronics Engineer',
-  institute: 'Autonomous Controls Branch, Power and Control Division',
+  title: 'Mission Autonomy Technical Lead',
+  institute: 'AFRL/RAMT, Mission Autonomy Branch, Air Warfare Directorate',
   summary:
-    'Research portfolio spanning pursuit-evasion differential games, multi-agent autonomy, guidance and control, and flight-tested autonomous systems.',
+    'Mission Autonomy Technical Lead in AFRL/RAMT (Mission Autonomy Branch, Air Warfare Directorate). Research portfolio spanning pursuit-evasion differential games, multi-agent autonomy, guidance and control, and flight-tested autonomous systems.',
   cvPath: 'pdfs/content/cv/Isaac Weintraub CV.pdf',
   portraitPath: 'images/src/assets/me.png',
   researchAreas: [
@@ -32,12 +32,20 @@ export const profile = {
 
 export const experiences = [
   {
-    company: 'Air Force Research Laboratory, Autonomous Controls Branch',
-    time: '2021 - Present',
+    company: 'Air Force Research Laboratory, Mission Autonomy Branch (AFRL/RAMT), Air Warfare Directorate',
+    time: 'Oct 2026 - Present',
+    title: 'Mission Autonomy Technical Lead, DR-3',
+    location: 'Wright-Patterson AFB, OH',
+    description:
+      'Directs technical strategy, 6.1-6.3 roadmapping, external portfolio growth, and technical release governance for the Mission Autonomy Branch applied research portfolio.',
+  },
+  {
+    company: 'Air Force Research Laboratory, Autonomous Controls Branch (AFRL/RQQA)',
+    time: '2021 - Oct 2026',
     title: 'Electronics Engineer, DR-3',
     location: 'Dayton, OH',
     description:
-      'Leads and supports R&D across multi-agent control, cooperative autonomy, and defense-relevant guidance and control with academic, commercial, and government partners.',
+      'Led and supported R&D across multi-agent control, cooperative autonomy, and defense-relevant guidance and control with academic, commercial, and government partners.',
   },
   {
     company: 'Air Force Research Laboratory, Aerospace Vehicles Technology Assessment and Simulations Branch',

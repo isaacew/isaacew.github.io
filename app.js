@@ -127,6 +127,10 @@ function computeStats() {
 }
 
 function renderStats() {
+  if (!elements.stats) {
+    return;
+  }
+
   const stats = computeStats();
   elements.stats.innerHTML = stats
     .map(
@@ -212,14 +216,17 @@ function renderHeroSpotlight() {
   }
 
   const publication = items[state.spotlightIndex % items.length];
+  const linkHref = publication.pdfPath || publication.url || '#publications';
+  const linkLabel = publication.pdfPath ? 'PDF' : publication.url ? 'Link' : 'Archive';
+
   elements.heroSpotlightMeta.textContent = [publication.year, publication.venue]
     .filter(Boolean)
     .join(' / ');
   elements.heroSpotlightTitle.textContent = publication.title;
   elements.heroSpotlightSummary.textContent = truncate(publication.abstract, 160) || formatAuthors(publication.authors);
   elements.heroSpotlightTicker.textContent = '';
-  elements.heroSpotlightLink.href = publication.pdfPath || '#publications';
-  elements.heroSpotlightLinkLabel.textContent = publication.pdfPath ? 'PDF' : 'Archive';
+  elements.heroSpotlightLink.href = linkHref;
+  elements.heroSpotlightLinkLabel.textContent = linkLabel;
 }
 
 function createPublicationCard(publication) {
@@ -250,6 +257,13 @@ function createPublicationCard(publication) {
               ? `<a class="button button--small button--solid" href="${escapeHtml(
                   publication.pdfPath
                 )}" target="_blank" rel="noreferrer">Open PDF</a>`
+              : ''
+          }
+          ${
+            publication.url
+              ? `<a class="button button--small button--ghost" href="${escapeHtml(
+                  publication.url
+                )}" target="_blank" rel="noreferrer">View Paper</a>`
               : ''
           }
           <span class="publication-card__tag">${escapeHtml(publication.source)}</span>
@@ -313,6 +327,10 @@ function renderPublications() {
 }
 
 function startHeroMotion() {
+  if (!elements.heroFocusline) {
+    return;
+  }
+
   let messageIndex = 0;
   elements.heroFocusline.textContent = HERO_MESSAGES[0];
 
