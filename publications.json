@@ -1,5 +1,121 @@
 [
   {
+    "id": "wolek2026sequential",
+    "slug": "wolek2026sequential",
+    "title": "Sequential Path Planning with a Multi-Vehicle Team Through Uncertain Risk Regions",
+    "authors": [
+      "Wolek, Artur",
+      "Maity, Dipankar",
+      "Von Moll, Alexander",
+      "Manyam, Satyanarayana",
+      "Chapman, Thomas",
+      "Casbeer, David",
+      "Weintraub, Isaac"
+    ],
+    "year": 2026,
+    "venue": "arXiv preprint arXiv:2611.39236",
+    "abstract": "This paper considers the problem of planning a path for a large multi-vehicle team (i.e., swarm) of low-cost vehicles to reach a goal location in the presence of uncertain risk regions. The risk regions have a known circular radius but their position in a bounded, two-dimensional, rectangular environment is not known to the swarm. Swarm agents are sequentially released from the start to the goal but when they enter a risk region they are disabled with some probability. The path of the previous swarm agent is then used to update an evolving model of the environment through recursive Bayesian estimation. The aim of the swarm is to reach the goal with the fewest number of disabled swarm agents. An algorithm is proposed to meet this objective while considering risk in path planning and balancing exploration versus exploitation to identify a feasible path. Subsequently, a second algorithm aims to optimize the feasible path by reducing its length. The paper presents an illustrative example of the approach.",
+    "source": "metadata",
+    "pdfPath": "pdfs/public/publications/wolek2026sequential/paper.pdf",
+    "imagePath": "",
+    "url": "https://arxiv.org/abs/2611.39236"
+  },
+  {
+    "id": "faysal2026minimum",
+    "slug": "faysal2026minimum",
+    "title": "Minimum-Time Trajectory for Escort-Assisted Evasion from a Sensing-Limited Pursuer",
+    "authors": [
+      "Faysal, Al",
+      "Von Moll, Alexander",
+      "Wolek, Artur",
+      "Manyam, Satyanarayana G.",
+      "Chapman, Thomas",
+      "Weintraub, Isaac",
+      "Casbeer, David",
+      "Maity, Dipankar"
+    ],
+    "year": 2026,
+    "venue": "arXiv preprint arXiv:2610.38662",
+    "abstract": "This paper studies a minimum-time path-planning problem in which an escort assists a leader by triggering and redirecting a sensing-limited pursuer. For the post-engagement case with equal leader, escort, and pursuer speeds, we show that the minimum-time leader trajectory has a three-phase structure: an initial straight segment, a moving-boundary segment, and a final straight segment to the goal. The boundary-following kinematics and the corresponding entry and exit conditions are derived and used to construct the leader trajectory for a fixed escort engagement direction. The engagement direction is then optimized over the feasible set to obtain the minimum-time solution. Numerical results illustrate the resulting trajectory and the benefits of escort assistance.",
+    "source": "metadata",
+    "pdfPath": "pdfs/public/publications/faysal2026minimum/paper.pdf",
+    "imagePath": "",
+    "url": "https://arxiv.org/abs/2610.38662"
+  },
+  {
+    "id": "ranjan2026risk",
+    "slug": "ranjan2026risk",
+    "title": "Risk-Aware Input-Constrained Safe Intercept Guidance Against Multiple Moving Defenders",
+    "authors": [
+      "Ranjan, Praveen Kumar",
+      "Sinha, Abhinav",
+      "Cao, Yongcan",
+      "Von Moll, Alexander",
+      "Weintraub, Isaac E."
+    ],
+    "year": 2026,
+    "venue": "arXiv preprint arXiv:2610.03681",
+    "abstract": "This paper develops a risk-aware guidance law for an attacker to intercept a stationary target in the presence of multiple moving defenders while respecting the control input limits. We represent defender threats via engagement zones (EZs) (regions of state-space from which attacker interception is feasible) and employ the dynamic maneuvering cue (DMC) (minimum heading correction to exit EZs) as a deterministic measure of geometric risk. Safety is enforced through a prescribed bound on the DMC to enable controlled EZ penetration subject to a specified risk tolerance. For multiple defenders, the corresponding safety constraints are combined through a smooth-minimum aggregation. The proposed guidance strategy drives the attacker toward the target when the engagement remains safe and transitions to an avoidance maneuver as the prescribed safety boundary is approached. The resulting online optimization-free guidance law directly bounds the applied lateral acceleration and initiates a bounded preemptive maneuver before corrective action is required. Closed-loop analysis establishes preservation of the prescribed risk constraints under pointwise bounded-input feasibility and finite-time target interception under a sustained target-accessibility condition. Numerical studies validate the proposed strategy and illustrate the tradeoff between allowable geometric risk and interception performance.",
+    "source": "metadata",
+    "pdfPath": "pdfs/public/publications/ranjan2026risk/paper.pdf",
+    "imagePath": "",
+    "url": "https://arxiv.org/abs/2610.03681"
+  },
+  {
+    "id": "shah2026strategic",
+    "slug": "shah2026strategic",
+    "title": "Strategic Evasion Using a Multi-Hypothesis Control Barrier Function",
+    "authors": [
+      "Shah, Sagar",
+      "Von Moll, Alexander",
+      "Weintraub, Isaac E"
+    ],
+    "year": 2026,
+    "venue": "AIAA AVIATION 2026 Forum",
+    "abstract": "This paper focuses on the problem of safe, strategic motion planning for an evader in a dynamic pursuit-evasion game. While Control Barrier Functions (CBFs) are a popular method to maintain safety, traditional formulations often rely on fixed, conservative safety margins and isotropic, non-strategic safety constraints. This results in controllers that are either overly conservative or fail to exploit tactical opportunities for evasion. We propose a novel, unified framework that addresses these limitations through two key contributions. First, we demonstrate the advantages of CBF functionality based on variable-speed nonholonomic agents. Second, we construct a set of directional CBFs that create asymmetric safe regions tailored to a pursuer’s straight, left, and right projected maneuvers. To ensure controller stability, we apply a smooth switching methodology that guarantees continuous control inputs during transitions between evasion strategies. The entire framework is unified within a single Quadratic Program (QP) that minimally alters a nominal evasion strategy while satisfying all safety and agent constraints. Through a series of comparative simulations, we demonstrate that our approach significantly enhances evasion performance, enabling successful escapes in scenarios where traditional CBF methods would tend to fail.",
+    "source": "metadata",
+    "pdfPath": "",
+    "imagePath": "",
+    "url": "https://doi.org/10.2514/6.2026-4495"
+  },
+  {
+    "id": "milutinovic2026coupled",
+    "slug": "milutinovic2026coupled",
+    "title": "A Coupled Stochastic Optimal Separation and Intercept Strategy for Dubins Vehicles",
+    "authors": [
+      "Milutinović, Dejan",
+      "Von Moll, Alexander",
+      "Weintraub, Isaac E",
+      "Casbeer, David W"
+    ],
+    "year": 2026,
+    "venue": "2026 International Conference on Unmanned Aircraft Systems (ICUAS)",
+    "abstract": "In this paper, we study a navigation problem composed of two distinctive phases required to perform a task. Navigation in the first phase and the decision to transition to the second phase directly influence the chance of success of the second phase and, consequently, the entire task. Specifically, we consider an intercept task involving two Dubins vehicles and two target sets. We demonstrate that the problem can be solved by a set of interdependent stochastic Hamilton-Jacobi-Bellman and Backward Kolmogorov equations. To enable the use of these equations, we exploit an exponential utility function and Cantelli's inequality for probabilities. Finally, we compute the solution and validate it through numerical simulations.",
+    "source": "metadata",
+    "pdfPath": "",
+    "imagePath": "",
+    "url": "https://doi.org/10.1109/ICUAS69441.2026.11598605"
+  },
+  {
+    "id": "bajpai2026nonlinear",
+    "slug": "bajpai2026nonlinear",
+    "title": "Nonlinear Guidance for a Pursuer-Turret Team for Maneuvering Target Engagement",
+    "authors": [
+      "Bajpai, Shivam",
+      "Sinha, Abhinav",
+      "Weintraub, Isaac E",
+      "Sharma, Rajnikant",
+      "Casbeer, David W"
+    ],
+    "year": 2026,
+    "venue": "2026 American Control Conference (ACC)",
+    "abstract": "",
+    "source": "metadata",
+    "pdfPath": "",
+    "imagePath": "",
+    "url": "https://ieeexplore.ieee.org/document/11615965"
+  },
+  {
     "id": "le2026comparison",
     "slug": "le2026comparison",
     "title": "A Comparison Of Reinforcement Learning And Optimal Control Methods For Path Planning",
@@ -13,24 +129,29 @@
     "abstract": "Path-planning for autonomous vehicles in threat-laden environments is a fundamental challenge. While traditional optimal control methods can find ideal paths, the computational time is often too slow for real-time decision-making. To solve this challenge, we propose a method based on Deep Deterministic Policy Gradient (DDPG) and model the threat as a simple, circular `no-go' zone. A mission failure is claimed if the vehicle enters this `no-go' zone at any time or does not reach a neighborhood of the destination. The DDPG agent is trained to learn a direct mapping from its current state (position and velocity) to a series of feasible actions that guide the agent to safely reach its goal. A reward function and two neural networks, critic and actor, are used to describe the environment and guide the control efforts. The DDPG trains the agent to find the largest possible set of starting points (\"feasible set\") wherein a safe path to the goal is guaranteed. This provides critical information for mission planning, showing beforehand whether a task is achievable from a given starting point, assisting pre-mission planning activities. The approach is validated in simulation. A comparison between the DDPG method and a traditional optimal control (pseudo-spectral) method is carried out. The results show that the learning-based agent may produce effective paths while being significantly faster, making it a better fit for real-time applications. However, there are areas (\"infeasible set\") where the DDPG agent cannot find paths to the destination, and the paths in the feasible set may not be optimal. These preliminary results guide our future research: (1) improve the reward function to enlarge the DDPG feasible set, (2) examine the feasible set obtained by the pseudo-spectral method, and (3) investigate the arc-search IPM method for the path planning problem.",
     "source": "metadata",
     "pdfPath": "pdfs/public/publications/le2026comparison/paper.pdf",
-    "imagePath": ""
+    "imagePath": "",
+    "url": "https://arxiv.org/abs/2604.12628"
   },
   {
     "id": "bajaj2022competitive",
     "slug": "bajaj2022competitive",
-    "title": "Basic Engagement Zone Avoidance Using Pseudospectral Methods",
+    "title": "Competitive Perimeter Defense of Conical Environments",
     "authors": [
-      "Le, Qiang",
-      "Weintraub, Isaac E",
-      "Casbeer, David",
-      "Pachter, Meir"
+      "Bajaj, Shivam",
+      "Torng, Eric",
+      "Bopardikar, Shaunak D.",
+      "Von Moll, Alexander",
+      "Weintraub, Isaac",
+      "Garcia, Eloy",
+      "Casbeer, David W."
     ],
-    "year": 2026,
-    "venue": "AIAA SCITECH 2026 Forum",
-    "abstract": "This work considers a Pursuer and Evader scenario wherein the Evader aims to plan a path around an engagement zone of the Pursuer. We investigate the feasibility of using the multiple time interval pseudospectral (PS) approach to obtain the path for the Evader to avoid the basic engagement zones (BEZ) posed by the Pursuer. The objective function is the Evader's travel time. Nonlinear constraints are imposed to ensure that the Evader not enter the Pursuer's BEZ at any portion of the Pursuer's trajectory. The resulting paths using the PS method to avoid the BEZs are provided for the various speed ratios of Pursuer and Evader.",
+    "year": 2022,
+    "venue": "2022 IEEE 61st Conference on Decision and Control (CDC)",
+    "abstract": "We consider a perimeter defense problem in a planar conical environment in which a single vehicle, having a finite capture radius, aims to defend a concentric perimeter from mobile intruders. The intruders are arbitrarily released at the circumference of the environment and they move radially toward the perimeter with fixed speed. We present a competitive analysis approach to this problem by measuring the performance of multiple online algorithms for the vehicle against arbitrary inputs, relative to an optimal offline algorithm that has information about entire input sequence in advance. In particular, we establish two necessary conditions on the parameter space to guarantee (i) finite competitiveness of any algorithm and (ii) a competitive ratio of at least 2 for any algorithm. We then design and analyze three online algorithms and characterize parameter regimes in which they have finite competitive ratios. Specifically, our first two algorithms are provably 1, and 2-competitive, respectively, whereas our third algorithm exhibits different competitive ratios in different regimes of problem parameters. Finally, we provide a numerical plot in the parameter space to reveal additional insights into the relative performance of our algorithms.",
     "source": "metadata",
     "pdfPath": "pdfs/public/publications/bajaj2022competitive/paper.pdf",
-    "imagePath": "images/public/publications/bajaj2022competitive/feature.png"
+    "imagePath": "images/public/publications/bajaj2022competitive/feature.png",
+    "url": "https://arxiv.org/abs/2110.04667"
   },
   {
     "id": "le2026basic",
@@ -41,11 +162,12 @@
       "Weintraub, Isaac E"
     ],
     "year": 2026,
-    "venue": "Aiaa Scitech 2026 Forum",
-    "abstract": "",
+    "venue": "AIAA SCITECH 2026 Forum",
+    "abstract": "This work considers a Pursuer and Evader scenario wherein the Evader aims to plan a path around an engagement zone of the Pursuer. We investigate the feasibility of using the multiple time interval pseudospectral (PS) approach to obtain the path for the Evader to avoid the basic engagement zones (BEZ) posed by the Pursuer. The objective function is the Evader’s travel time. Nonlinear constraints are imposed to ensure that the Evader not enter the Pursuer’s BEZ at any portion of the Pursuers trajectory. The resulting paths using the PS method to avoid the BEZs are provided for the various speed ratios of Pursuer and Evader.",
     "source": "metadata",
     "pdfPath": "pdfs/public/publications/le2026basic/paper.pdf",
-    "imagePath": ""
+    "imagePath": "",
+    "url": "https://doi.org/10.2514/6.2026-1200"
   },
   {
     "id": "ganeshan2026bi",
@@ -60,7 +182,7 @@
     ],
     "year": 2026,
     "venue": "AIAA SCITECH 2026 Forum",
-    "abstract": "Path planning algorithms such as A* and D* are widely recognized for their speed and reliability in finding shortest paths, particularly in structured or grid-based environments. However, their performance can degrade when faced with additional complexities such as motion constraints, dynamic environments (e.g., moving obstacles, temporary no-fly zones, contested space), and multiple, often conflicting objectives such as energy consumption and safety margins. In this paper, we address a dynamic, shape-changing zone avoidance problem, where a second objective termed \"risk\" is introduced, quantifying the penalty incurred when entering these dynamic zones. These zones evolve over time and may change based on the agent\u2019s location and heading. We explore various approaches to solve this bi-objective problem and generate the Pareto optimal front. The quality and computational efficiency of the resulting solutions are evaluated.",
+    "abstract": "Path planning algorithms such as A* and D* are widely recognized for their speed and reliability in finding shortest paths, particularly in structured or grid-based environments. However, their performance can degrade when faced with additional complexities such as motion constraints, dynamic environments (e.g., moving obstacles, temporary no-fly zones, contested space), and multiple, often conflicting objectives such as energy consumption and safety margins. In this paper, we address a dynamic, shape-changing zone avoidance problem, where a second objective termed \"risk\" is introduced, quantifying the penalty incurred when entering these dynamic zones. These zones evolve over time and may change based on the agent’s location and heading. We explore various approaches to solve this bi-objective problem and generate the Pareto optimal front. The quality and computational efficiency of the resulting solutions are evaluated.",
     "source": "metadata",
     "pdfPath": "pdfs/public/publications/ganeshan2026bi/paper.pdf",
     "imagePath": ""
@@ -76,10 +198,11 @@
     ],
     "year": 2026,
     "venue": "arXiv preprint arXiv:2605.25741",
-    "abstract": "Navigating teams of unmanned vehicles through environments containing dynamic, adversarial Weapon Engagement Zones (WEZs) poses a fundamental challenge to mission success: a single vehicle, however capable its onboard guidance, remains a single point of failure. This paper presents a role-differentiated multi-agent framework for collaborative threat-aware trajectory planning in which a fleet of Autonomous Collaborative Platforms (ACPs) is assigned distinct roles \u2014 primary intercept, escort, and decoy \u2014 to improve team-level mission success probability while managing individual WEZ exposure. Each ACP independently employs a reactive guidance law derived from the Collision Sphere Boundary for Evader Zero-Set (CSBEZ), which accounts for pursuer maneuverability constraints imposed by minimum turn radius, and steers the vehicle toward the safest heading that also makes progress toward its goal. Role assignment and spatial route separation induce two complementary effects: probabilistic redundancy, in which N independent paths raise the team success probability to 1 \u2212 (1\u2212p)^N, and threat saturation, in which lower-priority escorts and decoys draw adversary attention and free the primary vehicle to transit uncontested. Simulation results on a two-gate gauntlet scenario demonstrate that the three-vehicle team raises mission success probability from 0.72 (single CSBEZ-aware vehicle) to 0.978, a + 35.8 percentage-point improvement. Monte Carlo validation over 100 trials with perturbed threat range, position, and speed yields an empirical team success rate of 1.00 \u00b1 0.00, against a single-vehicle rate of 0.66\u00b10.09. Experiments with reactive PurePursuit threats confirm that the decoy-and-protect structure remains effective even when adversaries dynamically re-target the nearest ACP.",
+    "abstract": "Navigating teams of unmanned vehicles through environments containing dynamic, adversarial Weapon Engagement Zones (WEZs) poses a fundamental challenge to mission success: a single vehicle, however capable its onboard guidance, remains a single point of failure. This paper presents a role-differentiated multi-agent framework for collaborative threat-aware trajectory planning in which a fleet of Autonomous Collaborative Platforms (ACPs) is assigned distinct roles — primary intercept, escort, and decoy — to improve team-level mission success probability while managing individual WEZ exposure. Each ACP independently employs a reactive guidance law derived from the Collision Sphere Boundary for Evader Zero-Set (CSBEZ), which accounts for pursuer maneuverability constraints imposed by minimum turn radius, and steers the vehicle toward the safest heading that also makes progress toward its goal. Role assignment and spatial route separation induce two complementary effects: probabilistic redundancy, in which N independent paths raise the team success probability to 1 − (1−p)^N, and threat saturation, in which lower-priority escorts and decoys draw adversary attention and free the primary vehicle to transit uncontested. Simulation results on a two-gate gauntlet scenario demonstrate that the three-vehicle team raises mission success probability from 0.72 (single CSBEZ-aware vehicle) to 0.978, a + 35.8 percentage-point improvement. Monte Carlo validation over 100 trials with perturbed threat range, position, and speed yields an empirical team success rate of 1.00 ± 0.00, against a single-vehicle rate of 0.66±0.09. Experiments with reactive PurePursuit threats confirm that the decoy-and-protect structure remains effective even when adversaries dynamically re-target the nearest ACP.",
     "source": "metadata",
     "pdfPath": "pdfs/public/publications/sharma2026collaborative/paper.pdf",
-    "imagePath": "images/public/publications/sharma2026collaborative/featured.png"
+    "imagePath": "images/public/publications/sharma2026collaborative/featured.png",
+    "url": "https://arxiv.org/abs/2605.25741"
   },
   {
     "id": "denton2026deep",
@@ -125,10 +248,11 @@
     ],
     "year": 2026,
     "venue": "AIAA SCITECH 2026 Forum",
-    "abstract": "Curve\u2013straight probabilistic engagement zones (CSPEZ) quantify the spatial regions an evader should avoid to reduce capture risk from a turn-rate-limited pursuer following a curve\u2013straight path with uncertain parameters (position, heading, velocity, range, and maximum turn rate). This paper presents methods for generating evader trajectories that minimize capture risk under such uncertainty. An analytic solution is first derived for the deterministic curve\u2013straight basic engagement zone (CSBEZ), which is then extended to a probabilistic framework through sensitivity analysis using Monte Carlo sampling, linearization, quadratic approximation, and neural network regression. The accuracy and computational cost of these approaches are evaluated in a simulation. Finally, CSPEZ constraints are incorporated into a trajectory optimization algorithm to produce safe paths that explicitly account for pursuer uncertainty.",
+    "abstract": "Curve–straight probabilistic engagement zones (CSPEZ) quantify the spatial regions an evader should avoid to reduce capture risk from a turn-rate-limited pursuer following a curve–straight path with uncertain parameters (position, heading, velocity, range, and maximum turn rate). This paper presents methods for generating evader trajectories that minimize capture risk under such uncertainty. An analytic solution is first derived for the deterministic curve–straight basic engagement zone (CSBEZ), which is then extended to a probabilistic framework through sensitivity analysis using Monte Carlo sampling, linearization, quadratic approximation, and neural network regression. The accuracy and computational cost of these approaches are evaluated in a simulation. Finally, CSPEZ constraints are incorporated into a trajectory optimization algorithm to produce safe paths that explicitly account for pursuer uncertainty.",
     "source": "metadata",
     "pdfPath": "pdfs/public/publications/stagg2026probabilistic/paper.pdf",
-    "imagePath": ""
+    "imagePath": "",
+    "url": "https://doi.org/10.2514/6.2026-2195"
   },
   {
     "id": "von2026reactive",
@@ -313,7 +437,7 @@
     ],
     "year": 2025,
     "venue": "Aiaa Scitech 2025 Forum",
-    "abstract": "This paper considers the optimal control problem of steering a Dubins vehicle with a decaying speed that depends linearly on the turn-rate to a terminal point and heading with maximum kinetic energy. Pontryagin\u2019s minimum principle is applied and the extremals are identified as sequences of straight segments and spiral-shaped turns described by involutes of a circle. A method is proposed to exactly transcribe the optimal control problem into a series of finite dimensional optimizations. Each of these optimizations determines a locally optimal candidate path that reaches the terminal state. The lowest cost path among the candidate paths is then identified. The approach is demonstrated through several numerical examples.",
+    "abstract": "This paper considers the optimal control problem of steering a Dubins vehicle with a decaying speed that depends linearly on the turn-rate to a terminal point and heading with maximum kinetic energy. Pontryagin’s minimum principle is applied and the extremals are identified as sequences of straight segments and spiral-shaped turns described by involutes of a circle. A method is proposed to exactly transcribe the optimal control problem into a series of finite dimensional optimizations. Each of these optimizations determines a locally optimal candidate path that reaches the terminal state. The lowest cost path among the candidate paths is then identified. The approach is demonstrated through several numerical examples.",
     "source": "metadata",
     "pdfPath": "pdfs/public/publications/wolek2025maximum/paper.pdf",
     "imagePath": "images/public/publications/wolek2025maximum/feature.png"
@@ -452,7 +576,7 @@
   {
     "id": "weintraub2025virtual",
     "slug": "weintraub2025virtual",
-    "title": "Virtual Target Selection For A Multiple-Pursuer--Multiple-Evader Scenario",
+    "title": "Virtual Target Selection for a Multiple-Pursuer–Multiple-Evader Scenario",
     "authors": [
       "Weintraub, Isaac E",
       "Von Moll, Alexander",
@@ -461,10 +585,11 @@
     ],
     "year": 2025,
     "venue": "Journal of Aerospace Information Systems",
-    "abstract": "",
+    "abstract": "This paper considers an N-pursuer M-evader scenario involving L-virtual targets. The virtual targets serve as an intermediary target for the pursuers, allowing the pursuers to delay their final assignment to the evaders. However, upon reaching the virtual target, the pursuers must decide which evader to capture. It is assumed that there are more pursuers than evaders and that the pursuers are faster than the evaders. The objective is two-part: first, assign each pursuer to a virtual target and evader such that the pursuer team's energy is minimized, and second, choose the virtual targets' locations for this minimization problem. The approach taken is to consider the Apollonius geometry between each pursuer's virtual target location and each evader. Using the constructed Apollonius circles, the pursuer's travel distance and maneuver at a virtual target are obtained. These metrics serve as a gauge for the total energy required to capture a particular evader and are used to solve the joint virtual target selection and pursuer-evader assignment problem. This paper provides a mathematical definition of this problem, the solution approach taken, and an example. Following the example, a Monte Carlo analysis is performed, demonstrating the efficacy of the algorithm and its suitability for real-time applications.",
     "source": "metadata",
     "pdfPath": "pdfs/public/publications/weintraub2025virtual/paper.pdf",
-    "imagePath": ""
+    "imagePath": "",
+    "url": "https://doi.org/10.2514/1.I011510"
   },
   {
     "id": "gotwald2024leader",
@@ -720,17 +845,18 @@
   {
     "id": "pachter2024synthesis",
     "slug": "pachter2024synthesis",
-    "title": "The Synthesis Of Optimal Control Laws Using Isaacs\u2019 Method For The Solution Of Differential Games",
+    "title": "The Synthesis Of Optimal Control Laws Using Isaacs’ Method For The Solution Of Differential Games",
     "authors": [
       "Pachter, Meir",
       "Weintraub, Isaac E"
     ],
     "year": 2024,
     "venue": "Journal of Optimization Theory and Applications",
-    "abstract": "",
+    "abstract": "In this paper we advocate for Isaacs' method for the solution of differential games to be applied to the solution of optimal control problems. To make the argument, the vehicle employed is Pontryagin's canonical optimal control example, which entails a double integrator plant. However, rather than controlling the state to the origin, we require the end state to reach a terminal set that contains the origin in its interior. Indeed, in practice, it is required to control to a prescribed tolerance rather than reach a desired end state; constraining the end state to a terminal manifold of co-dimension n-1 renders the optimal control problem easier to solve. The global solution of the optimal control problem is obtained and the synthesized optimal control law is in state feedback form. In this respect, two target sets are considered: a smooth circular target and a square target with corners. Closed-loop state-feedback control laws are synthesized that drive the double integrator plant from an arbitrary initial state to the target set in minimum time. This is accomplished using Isaacs' method for the solution of differential games, which entails Dynamic Programming (DP), working backward from the Usable Part (UP) of the target set, as opposed to obtaining the optimal trajectories using the necessary conditions for optimality provided by Pontryagin's Maximum Principle (PMP). In this paper, the case is made for Isaacs' method for the solution of differential games to be applied to the solution of optimal control problems by way of the juxtaposition of the PMP and DP methods.",
     "source": "metadata",
     "pdfPath": "pdfs/public/publications/pachter2024synthesis/paper.pdf",
-    "imagePath": ""
+    "imagePath": "",
+    "url": "https://doi.org/10.1007/s10957-024-02490-7"
   },
   {
     "id": "weintraub2023automatic",
@@ -926,7 +1052,7 @@
     "title": "Continuous Monitoring Of A Path-Constrained Moving Target By Multiple Unmanned Aerial Vehicles",
     "authors": [
       "Tabasso, Camilla",
-      "Kielas-Jensen, Calvin \u2018",
+      "Kielas-Jensen, Calvin",
       "Cichella, Venanzio",
       "Manyam, Satyanarayana",
       "Casbeer, David W",
@@ -1414,7 +1540,7 @@
     ],
     "year": 2015,
     "venue": "Journal of Guidance, Control, and Dynamics",
-    "abstract": "This paper describes a technique, called quarter-cycle constant period frequency modulation, to control the motion of wings on a flapping wing micro-air vehicle. This technique allows control over the wingbeat period and three additional points (the two zero crossings and the reversal of wing direction) within a single wingbeat cycle, allowing modulation of the wing\u2019s velocity to provide direct control over six degrees of freedom of overall vehicle motion. Using a blade element based aerodynamic model, both instantaneous and cycle-averaged forces and moments are analytically computed for a specific type of wingbeat motion that enables nearly decoupled, multi-degrees of freedom control of an aircraft. Wing motion is controlled using oscillators whose frequencies and three additional parameters change once per wingbeat cycle. A control oriented dynamic model of the vehicle is derived, which is based on a cycle-averaged representation of the forces and moments, and control derivatives are calculated. A cycle-averaged control law is designed to provide direct control over six degrees of freedom of the vehicle.",
+    "abstract": "This paper describes a technique, called quarter-cycle constant period frequency modulation, to control the motion of wings on a flapping wing micro-air vehicle. This technique allows control over the wingbeat period and three additional points (the two zero crossings and the reversal of wing direction) within a single wingbeat cycle, allowing modulation of the wing’s velocity to provide direct control over six degrees of freedom of overall vehicle motion. Using a blade element based aerodynamic model, both instantaneous and cycle-averaged forces and moments are analytically computed for a specific type of wingbeat motion that enables nearly decoupled, multi-degrees of freedom control of an aircraft. Wing motion is controlled using oscillators whose frequencies and three additional parameters change once per wingbeat cycle. A control oriented dynamic model of the vehicle is derived, which is based on a cycle-averaged representation of the forces and moments, and control derivatives are calculated. A cycle-averaged control law is designed to provide direct control over six degrees of freedom of the vehicle.",
     "source": "metadata",
     "pdfPath": "pdfs/public/publications/oppenheimer2015control/paper.pdf",
     "imagePath": ""
@@ -1484,7 +1610,7 @@
     ],
     "year": 2013,
     "venue": "Aiaa Guidance, Navigation, And Control (Gnc) Conference",
-    "abstract": "This work is focused on testing multiple versions of flapping wing mechanisms to improve the lift generating capabilities of the mechanisms. Three mechanisms are considered in this work, a traditional four bar linkage version, a four bar mechanism which used ball joints, and a four bar mechanism with a sector and output gear for amplified motion. The traditional four bar version has a wing stroke amplitude of about 55\u25e6 while the other two mechanisms have an amplitude of nearly 90 deg. The criteria for comparison is the lift force generating capacity of each mechanism. For each mechanism, the forward kinematics are derived for use in a table lookup so that symmetric and asymmetric flapping can be achieved as desired.",
+    "abstract": "This work is focused on testing multiple versions of flapping wing mechanisms to improve the lift generating capabilities of the mechanisms. Three mechanisms are considered in this work, a traditional four bar linkage version, a four bar mechanism which used ball joints, and a four bar mechanism with a sector and output gear for amplified motion. The traditional four bar version has a wing stroke amplitude of about 55◦ while the other two mechanisms have an amplitude of nearly 90 deg. The criteria for comparison is the lift force generating capacity of each mechanism. For each mechanism, the forward kinematics are derived for use in a table lookup so that symmetric and asymmetric flapping can be achieved as desired.",
     "source": "metadata",
     "pdfPath": "pdfs/public/publications/oppenheimer2013development/paper.pdf",
     "imagePath": "images/public/publications/oppenheimer2013development/feature.png"
@@ -1502,7 +1628,7 @@
     ],
     "year": 2013,
     "venue": "51st Aiaa Aerospace Sciences Meeting Including The New Horizons Forum And Aerospace Exposition",
-    "abstract": "This work is focused on testing the viability of split-cycle constant-period frequency modulation for controlling a flapping wing micro air vehicle. By varying the velocities of the upstroke and downstroke portions of a flapping wings\u2019 motion, non-zero cycle-averaged drag can be generated. This results in the ability to control the roll and horizontal translation of the vehicle by varying the split-cycle parameter. In this paper, a flapping wing prototype is developed for testing the split-cycle technique. A fuselage, wings, motor control electronics, and motor control software are created to allow wireless control of the motion of the flapping wing vehicle. The complete vehicle is then placed on an air table for experimental testing. The air table provides the lift equal to weight condition and constrains the pitch and yaw degrees of freedom while allowing for roll rotation and horizontal translation. In this way, testing of the degrees of freedom which can be manipulated via split-cycle, namely roll and horizontal translation, can be performed. The air table tests reveal that split-cycle can be used to control these two degrees of freedom.",
+    "abstract": "This work is focused on testing the viability of split-cycle constant-period frequency modulation for controlling a flapping wing micro air vehicle. By varying the velocities of the upstroke and downstroke portions of a flapping wings’ motion, non-zero cycle-averaged drag can be generated. This results in the ability to control the roll and horizontal translation of the vehicle by varying the split-cycle parameter. In this paper, a flapping wing prototype is developed for testing the split-cycle technique. A fuselage, wings, motor control electronics, and motor control software are created to allow wireless control of the motion of the flapping wing vehicle. The complete vehicle is then placed on an air table for experimental testing. The air table provides the lift equal to weight condition and constrains the pitch and yaw degrees of freedom while allowing for roll rotation and horizontal translation. In this way, testing of the degrees of freedom which can be manipulated via split-cycle, namely roll and horizontal translation, can be performed. The air table tests reveal that split-cycle can be used to control these two degrees of freedom.",
     "source": "metadata",
     "pdfPath": "pdfs/public/publications/oppenheimer2013wing/paper.pdf",
     "imagePath": "images/public/publications/oppenheimer2013wing/feature.png"
@@ -1574,80 +1700,6 @@
     "imagePath": "images/public/publications/evans200950/feature.png"
   },
   {
-    "id": "manyamcontinuous",
-    "slug": "manyamcontinuous",
-    "title": "Continuous Monitoring Of A Path-Constrained Moving Target By Multiple Uavs",
-    "authors": [
-      "Manyam, Satyanarayana",
-      "Casbeer, David W",
-      "Weintraub, Isaac"
-    ],
-    "year": null,
-    "venue": "",
-    "abstract": "",
-    "source": "metadata",
-    "pdfPath": "pdfs/public/publications/manyamcontinuous/paper.pdf",
-    "imagePath": ""
-  },
-  {
-    "id": "weintraubmaximum",
-    "slug": "weintraubmaximum",
-    "title": "Maximum Observation Of A Target By A Slower Observer In 3-Dimensions",
-    "authors": [
-      "Weintraub, Isaac E",
-      "Von Moll, Alexander",
-      "Garcia, Eloy",
-      "Pachter, Meir"
-    ],
-    "year": null,
-    "venue": "",
-    "abstract": "",
-    "source": "metadata",
-    "pdfPath": "pdfs/public/publications/weintraubmaximum/paper.pdf",
-    "imagePath": ""
-  },
-  {
-    "id": "dongspecial",
-    "slug": "dongspecial",
-    "title": "Special Issue On Robust Cooperative Control For Heterogeneous Nonlinear Multiagent Systems",
-    "authors": [
-      "Dong, X",
-      "Chen, Z",
-      "Cao, M",
-      "Ren, W",
-      "Zhang, H",
-      "Wang, D",
-      "Ranjan, PK",
-      "Sinha, A",
-      "Cao, Y",
-      "Casbeer, D",
-      "others"
-    ],
-    "year": null,
-    "venue": "",
-    "abstract": "",
-    "source": "metadata",
-    "pdfPath": "pdfs/public/publications/dongspecial/paper.pdf",
-    "imagePath": ""
-  },
-  {
-    "id": "interceptiondriveninterceptionforengagem",
-    "slug": "interceptiondriveninterceptionforengagem",
-    "title": "Interception-Driven Interception for Engagement Zone Construction",
-    "authors": [
-      "G. Stagg",
-      "C. K. Peterson",
-      "A. Von Moll",
-      "I. E. Weintraub"
-    ],
-    "year": 2026,
-    "venue": "arXiv preprint arXiv:2607.03554",
-    "abstract": "",
-    "source": "scholar-stub",
-    "pdfPath": "",
-    "imagePath": ""
-  },
-  {
     "id": "interceptiondriveninversereachabilityfor",
     "slug": "interceptiondriveninversereachabilityfor",
     "title": "Interception-Driven Inverse Reachability for Engagement Zone Construction",
@@ -1659,10 +1711,11 @@
     ],
     "year": 2026,
     "venue": "arXiv preprint arXiv:2607.03554",
-    "abstract": "",
+    "abstract": "In contested environments, autonomous vehicles may need to plan around adversarial pursuers whose launch locations are unknown. This paper presents an interception-driven inverse-reachability framework for inferring a feasible pursuer launch region directly from observed interception events for a single pursuer. Each interception induces a geometric constraint on the unknown launch location, and intersecting these constraints yields a bounded set guaranteed to contain the true origin under maximum-capability assumptions. Mapping this inferred set through the pursuer reachable region produces deterministic engagement zones with an explicit worst-case safety interpretation. A probabilistic extension models uncertainty in the pursuer launch location and yields graded engagement-risk fields for risk-aware planning. To accelerate localization, we introduce an information-driven planner for sacrificial agents that selects trajectories to maximize expected contraction of the feasible launch region. Monte Carlo simulations show that the proposed framework rapidly reduces launch-location uncertainty and enables substantially shorter safe trajectories after only a small number of sacrificial deployments.",
     "source": "scholar-stub",
-    "pdfPath": "",
-    "imagePath": ""
+    "pdfPath": "pdfs/public/publications/interceptiondriveninversereachabilityfor/paper.pdf",
+    "imagePath": "",
+    "url": "https://arxiv.org/abs/2607.03554"
   },
   {
     "id": "combiningreinforcementlearningwitharcsea",
@@ -1675,10 +1728,11 @@
     ],
     "year": 2026,
     "venue": "arXiv preprint arXiv:2606.07920",
-    "abstract": "",
+    "abstract": "Path planning in environments containing obstacles has numerous practical applications. The problem is challenging because it is inherently nonlinear and nonconvex. Consequently, a variety of techniques have been developed to address this problem, among which machine learning and optimal control (or optimization) have emerged as two prominent approaches. In general, machine learning methods do not require a high-fidelity model, and a trained agent can often generate a feasible path in real time. However, the resulting path is not necessarily optimal with respect to performance objectives such as minimizing path length or travel time. In contrast, optimal control and optimization methods typically rely on high-fidelity models and often require computational effort that may not satisfy real-time constraints. Nevertheless, these methods are more likely to produce optimal or near-optimal solutions. To overcome the limitations of each approach while exploiting their respective strengths, this paper proposes a framework that combines reinforcement learning with an arc-search interior-point method for path planning. Numerical simulations demonstrate that the proposed approach effectively integrates the real-time decision-making capability of reinforcement learning with the optimization performance of the arc-search interior-point method, resulting in improved path-planning performance.",
     "source": "scholar-stub",
-    "pdfPath": "",
-    "imagePath": ""
+    "pdfPath": "pdfs/public/publications/combiningreinforcementlearningwitharcsea/paper.pdf",
+    "imagePath": "",
+    "url": "https://arxiv.org/abs/2606.07920"
   },
   {
     "id": "pathplanningusingdeepdeterministicpolicy",
@@ -1691,10 +1745,11 @@
     ],
     "year": 2026,
     "venue": "arXiv preprint arXiv:2606.07855",
-    "abstract": "",
+    "abstract": "Path-planning for autonomous vehicles in threat-laden environments is a fundamental challenge because the problem is nonlinear and nonconvex even in simplest scenarios. While traditional optimal control methods can be used to find ideal paths, the computational time is often too slow for real-time decision-making. To solve this challenge, we propose a method based on Deep Deterministic Policy Gradient (DDPG) and model the threat as possibly multiple circular 'no-go' zones. A mission is regarded as a failure if the vehicle enters this restricted zone at any time or does not reach a neighborhood of the destination. The DDPG agent is trained through trial and error in a simulated environment, learning a direct mapping from its current state (position and heading) to a series of feasible actions that guide the agent to safely reach its destination. The reword function has three parts: (a) an attractive field centered at the final destination, (b) some repulsive fields centered at the origins of circular obstacles, and (c) a penalty of control energy consumption (the magnitude of heading change) that indirectly in favor for straight path. The DDPG trains the agent using these incentives to find the largest possible set of starting points wherein a safe path to the destination is guaranteed. This provides critical information for mission planning, showing beforehand whether a task is achievable from a given starting point, assisting pre-mission planning activities. The approach is validated in simulation. A comparison between the DDPG method and a traditional optimal control (pseudo-spectral) method is carried out. The results show that the learning-based agent produces effective paths while being significantly faster, making it a better fit for real-time applications.",
     "source": "scholar-stub",
-    "pdfPath": "",
-    "imagePath": ""
+    "pdfPath": "pdfs/public/publications/pathplanningusingdeepdeterministicpolicy/paper.pdf",
+    "imagePath": "",
+    "url": "https://arxiv.org/abs/2606.07855"
   },
   {
     "id": "cooperativerelayassistedtravelingsalesma",
@@ -1707,9 +1762,9 @@
     ],
     "year": 2026,
     "venue": "2026 American Control Conference (ACC)",
-    "abstract": "",
+    "abstract": "A cooperative routing problem involving two vehicles, a sensing agent and a relay agent, is considered. The sensing agent must visit a given set of targets to collect data and transmit it to a ground station. Hardware limitations restrict the transmission range, requiring the second agent to act as a relay between the sensing agent and the ground station. The collected data is transmitted through a two-hop network: from the sensing agent to the relay agent, and then to the ground station. Given a set of target locations, the routing problem aims to determine the optimal sequence of targets to be visited by the sensing agent, along with the corresponding positions of the relay agent, to minimize the combined travel cost of both vehicles. This problem is formulated as a mixed-integer convex program utilizing the framework of graphs of convex sets. The formulation avoids 'big-M' constraints, resulting in a tighter convex relaxation. Furthermore, this approach is shown to be applicable to the neighborhood traveling salesman problem and can be extended to a three-agent scenario with two relay agents. Computational experiments are conducted to evaluate the proposed formulations and validate the tightness of the lower bounds obtained via convex relaxation.",
     "source": "scholar-stub",
-    "pdfPath": "",
+    "pdfPath": "pdfs/public/publications/cooperativerelayassistedtravelingsalesma/paper.pdf",
     "imagePath": ""
   },
   {
@@ -1725,10 +1780,11 @@
     ],
     "year": 2026,
     "venue": "AIAA AVIATION 2026 Forum",
-    "abstract": "",
+    "abstract": "Autonomous navigation in severe weather requires balancing information gathering and mission safety under extreme uncertainty. A novel multi-agent collaborative framework addresses this challenge through information-theoretic path planning that coordinates High-Value Aerial Assets (HVAA) with expendable Sensing Aerial Assets (SAA) in hurricane-like conditions. The framework employs modified Rapidly-exploring Random Tree star (RRT*) algorithms: Expected Travel Time RRT* for conservative HVAA planning and Information-Theoretic RRT* for SAA exploration that maximizes uncertainty reduction. To guide SAA behavior, an entropy-weighted utility function jointly optimizes travel cost and expected information gain, enabling targeted sampling of high-uncertainty regions characterized by bimodal wind distributions. A nonlinear trajectory-tracking controller with look-ahead guidance ensures feasible execution of planned paths under strong wind disturbances. Hurricane Harvey 2017 wind data validates the approach, demonstrating 28% path length reduction and 24.1% travel time improvement compared to baseline non-collaborative planning.",
     "source": "scholar-stub",
     "pdfPath": "pdfs/public/publications/informationtheoreticmultiagentpathplanni/paper.pdf",
-    "imagePath": ""
+    "imagePath": "",
+    "url": "https://doi.org/10.2514/6.2026-4494"
   },
   {
     "id": "amultisalvomissiledefensestrategyusingvi",
@@ -1742,42 +1798,11 @@
     ],
     "year": 2026,
     "venue": "AIAA AVIATION 2026 Forum",
-    "abstract": "",
+    "abstract": "The proliferation of advanced ballistic threats necessitates adaptive defensive strategies. This paper builds upon previous research in a 2-D environment by investigating the performance of multi-salvo doctrines in a three-dimensional simulation featuring ballistic trajectories. We evaluate three strategies: a single-salvo baseline, a sequential shoot-look-shoot engagement, and a proactive multi-salvo strategy employing Virtual Targets (VTs). Optimal Weapon-Target Assignments are determined using a multi-objective optimization model, implemented in Julia, which balances kinematic intercept costs with a time-dependent Probability of Kill (Pk) model. A full factorial Monte Carlo simulation was conducted to analyze the sensitivity of mission outcomes to force ratios, kinematic advantages, and weapon lethality. Results confirm that multi-salvo strategies remain significantly superior to a single salvo in reducing the number of surviving attackers ('leakers'). The use of VTs consistently increases standoff distance, enhancing the defensive posture.",
     "source": "scholar-stub",
-    "pdfPath": "",
-    "imagePath": ""
-  },
-  {
-    "id": "virtualtargetselectionforamultiplepursue",
-    "slug": "virtualtargetselectionforamultiplepursue",
-    "title": "Virtual Target Selection for a Multiple-Pursuer\u2013Multiple-Evader Scenario",
-    "authors": [
-      "I. E. Weintraub",
-      "A. Von Moll",
-      "D. W. Casbeer",
-      "S. G. Manyam"
-    ],
-    "year": 2025,
-    "venue": "Journal of Aerospace Information Systems 22 (5), 391-400",
-    "abstract": "",
-    "source": "scholar-stub",
-    "pdfPath": "",
-    "imagePath": ""
-  },
-  {
-    "id": "thesynthesisofoptimalcontrollawsusingisa",
-    "slug": "thesynthesisofoptimalcontrollawsusingisa",
-    "title": "The synthesis of optimal control laws using isaacs\u0019 method for the solution of differential games",
-    "authors": [
-      "M. Pachter",
-      "I. E. Weintraub"
-    ],
-    "year": 2024,
-    "venue": "Journal of Optimization Theory and Applications 202 (3), 1137-1157",
-    "abstract": "",
-    "source": "scholar-stub",
-    "pdfPath": "",
-    "imagePath": ""
+    "pdfPath": "pdfs/public/publications/amultisalvomissiledefensestrategyusingvi/paper.pdf",
+    "imagePath": "",
+    "url": "https://doi.org/10.2514/6.2026-4383"
   },
   {
     "id": "ringformationmaneuversingleintegratorkin",
@@ -1795,7 +1820,7 @@
     "venue": "AIAA Scitech 2021 Forum",
     "abstract": "",
     "source": "scholar-stub",
-    "pdfPath": "",
+    "pdfPath": "pdfs/public/publications/ringformationmaneuversingleintegratorkin/paper.pdf",
     "imagePath": ""
   },
   {
@@ -1807,7 +1832,7 @@
       "D. Casbeer",
       "E. Garcia",
       "I. E. Weintraub",
-      "D. Milutinovi\u0107"
+      "D. Milutinović"
     ],
     "year": 2021,
     "venue": "2021 International Conference on Unmanned Aircraft Systems (ICUAS)",
@@ -1819,7 +1844,7 @@
   {
     "id": "trajectoryoptimizationforrendezvousplann",
     "slug": "trajectoryoptimizationforrendezvousplann",
-    "title": "Trajectory optimization for rendezvous planning using quadratic b\u00e9zier curves",
+    "title": "Trajectory optimization for rendezvous planning using quadratic bézier curves",
     "authors": [
       "S. G. Manyam",
       "D. W. Casbeer",
@@ -1830,7 +1855,7 @@
     "venue": "2021 IEEE/RSJ International Conference on Intelligent Robots and Systems",
     "abstract": "",
     "source": "scholar-stub",
-    "pdfPath": "",
+    "pdfPath": "pdfs/public/publications/trajectoryoptimizationforrendezvousplann/paper.pdf",
     "imagePath": ""
   },
   {
@@ -1847,13 +1872,13 @@
     "venue": "AIAA Scitech 2021 Forum",
     "abstract": "",
     "source": "scholar-stub",
-    "pdfPath": "",
+    "pdfPath": "pdfs/public/publications/optimalevasioninanactivetargetdefensesce/paper.pdf",
     "imagePath": ""
   },
   {
-    "id": "circularrejoinin3dusingb\u00e9zierpaths",
-    "slug": "circularrejoinin3dusingb\u00e9zierpaths",
-    "title": "Circular rejoin in 3d using b\u00e9zier paths",
+    "id": "circularrejoinin3dusingbézierpaths",
+    "slug": "circularrejoinin3dusingbézierpaths",
+    "title": "Circular rejoin in 3d using bézier paths",
     "authors": [
       "I. E. Weintraub",
       "Z. J. L. Demers",
@@ -1865,7 +1890,7 @@
     "venue": "2020 IEEE Conference on Control Technology and Applications (CCTA)",
     "abstract": "",
     "source": "scholar-stub",
-    "pdfPath": "",
+    "pdfPath": "pdfs/public/publications/circularrejoinin3dusingbézierpaths/paper.pdf",
     "imagePath": ""
   },
   {
@@ -1881,7 +1906,7 @@
     "venue": "IET Control Theory & Applications",
     "abstract": "",
     "source": "scholar-stub",
-    "pdfPath": "",
+    "pdfPath": "pdfs/public/publications/anoptimalguidancestrategyforthedefenseof/paper.pdf",
     "imagePath": ""
   },
   {
@@ -1898,22 +1923,7 @@
     "venue": "AIAA Guidance, Navigation, and Control Conference",
     "abstract": "",
     "source": "scholar-stub",
-    "pdfPath": "",
-    "imagePath": ""
-  },
-  {
-    "id": "the5050lifelineonwhowantstobeamillionair",
-    "slug": "the5050lifelineonwhowantstobeamillionair",
-    "title": "THE 50: 50 LIFELINE ON \"WHO WANTS TO BE A MILLIONAIRE?\"",
-    "authors": [
-      "D. L. Evans",
-      "I. Weintraub"
-    ],
-    "year": 2009,
-    "venue": "Mathematics and Computer Education 43 (1), 69",
-    "abstract": "",
-    "source": "scholar-stub",
-    "pdfPath": "",
+    "pdfPath": "pdfs/public/publications/wingflexibilityinducedcontrolreversalfor/paper.pdf",
     "imagePath": ""
   }
 ]
