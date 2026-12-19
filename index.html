@@ -1,215 +1,547 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Isaac Weintraub | Research Archive</title>
-    <meta
-      name="description"
-      content="Research archive and publication explorer for Isaac Weintraub."
-    />
-    <link rel="stylesheet" href="styles.css?v=dynamic6" />
-  </head>
-  <body>
-    <svg class="fx-defs" aria-hidden="true" focusable="false">
-      <filter id="wobble-soft">
-        <feTurbulence
-          id="wobble-soft-noise"
-          type="fractalNoise"
-          baseFrequency="0.008 0.012"
-          numOctaves="2"
-          seed="13"
-          result="noise"
-        />
-        <feDisplacementMap
-          id="wobble-soft-map"
-          in="SourceGraphic"
-          in2="noise"
-          scale="14"
-          xChannelSelector="R"
-          yChannelSelector="G"
-        />
-      </filter>
-      <filter id="wobble-strong">
-        <feTurbulence
-          id="wobble-strong-noise"
-          type="fractalNoise"
-          baseFrequency="0.016 0.02"
-          numOctaves="2"
-          seed="29"
-          result="noise"
-        />
-        <feDisplacementMap
-          id="wobble-strong-map"
-          in="SourceGraphic"
-          in2="noise"
-          scale="22"
-          xChannelSelector="R"
-          yChannelSelector="G"
-        />
-      </filter>
-      <filter id="goo-search">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
-        <feColorMatrix
-          in="blur"
-          type="matrix"
-          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -15"
-          result="goo"
-        />
-        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-      </filter>
-    </svg>
-    <div class="ambient ambient--north wobble-soft"></div>
-    <div class="ambient ambient--east wobble-strong"></div>
-    <div class="ambient ambient--south wobble-soft"></div>
-    <div class="page-shell">
-      <header class="hero region-frame reveal reveal--from-top">
-        <div class="hero__stack">
-          <div class="hero-header">
-            <div class="hero-header__copy">
-              <h1 class="reveal__child">Isaac Weintraub</h1>
-              <p class="hero__title reveal__child" id="profile-title"></p>
-              <p class="hero__summary reveal__child" id="profile-summary"></p>
-              <div class="hero__actions reveal__child">
-                <a class="button button--solid" href="#publications">Browse Publications</a>
-                <a class="button button--ghost" id="cv-link" href="#">Open CV</a>
-              </div>
-            </div>
-            <div class="hero-header__portrait reveal__child">
-              <div class="portrait-frame">
-                <img id="portrait" alt="Portrait of Isaac Weintraub" />
-              </div>
-            </div>
-          </div>
-          <article class="hero-spotlight">
-              <div class="hero-spotlight__header">
-                <p class="signal-card__label">Live Spotlight</p>
-                <p class="hero-spotlight__ticker" id="hero-spotlight-ticker"></p>
-              </div>
-              <div class="hero-spotlight__content">
-                <div class="hero-spotlight__copy">
-                  <p class="hero-spotlight__meta" id="hero-spotlight-meta"></p>
-                  <h3 id="hero-spotlight-title"></h3>
-                  <p class="hero-spotlight__summary" id="hero-spotlight-summary"></p>
-                </div>
-                <a class="hero-spotlight__link" id="hero-spotlight-link" href="#">
-                  <span>Open paper</span>
-                  <strong id="hero-spotlight-link-label">PDF</strong>
-                </a>
-              </div>
-          </article>
-        </div>
-      </header>
+<!DOCTYPE html>
+<html lang="en" data-theme="nord">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isaac E. Weintraub | Research Explorer</title>
+  <meta
+    name="description"
+    content="Interactive multi-theme research archive, citation reference graph, and Google Scholar trajectory explorer for Isaac E. Weintraub."
+  />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=iew-1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=dyn-jais-5" />
+</head>
+<body>
+  <!-- Living Multi-Theme Three.js 3D Plasma & Lightning Horizon -->
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
 
-      <main>
-        <section class="section region-frame reveal">
-          <div class="section__header">
-            <p class="eyebrow reveal__child">Research Areas</p>
-            <h2 class="reveal__child">Work grounded in geometry, autonomy, and control.</h2>
-          </div>
-          <div class="pill-grid reveal__child" id="research-areas"></div>
-        </section>
+  <!-- ==================== ARCHITECTURAL FLOATING GLASS TOPBAR ==================== -->
+  <header class="topbar">
+    <button type="button" id="btn-home-reset" class="brand" title="Return to Spotlight">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="brand-initials">IEW</span>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-title">Isaac E. Weintraub</span>
+        <span class="brand-sub">Research Explorer</span>
+      </span>
+    </button>
 
-        <section class="section section--highlight region-frame reveal">
-          <div class="section__header">
-            <p class="eyebrow reveal__child">Capabilities</p>
-            <h2 class="reveal__child">Technical depth across analysis, autonomy, and experimentation.</h2>
-          </div>
-          <div class="capability-grid reveal__child" id="skills"></div>
-        </section>
+    <nav class="tabs" role="tablist" aria-label="Main navigation">
+      <button class="tab-btn active" id="tab-btn-explore" role="tab" aria-selected="true" aria-controls="tab-explore" data-tab="explore">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>Explore</span>
+        <span id="nav-pub-count" class="nav-count">0</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-profile" role="tab" aria-selected="false" aria-controls="tab-profile" data-tab="profile">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile &amp; Focus</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-timeline" role="tab" aria-selected="false" aria-controls="tab-timeline" data-tab="timeline">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span>Trajectory</span>
+      </button>
+    </nav>
 
-        <section class="section region-frame reveal" id="publications">
-          <div class="section__header section__header--split">
-            <div>
-              <p class="eyebrow">Publication Explorer</p>
-              <h2>Explore the retained publication archive.</h2>
-            </div>
-            <p class="section__note" id="publication-count"></p>
-          </div>
-          <div class="explorer-shell">
-            <div class="explorer-toolbar">
-              <div class="explorer-toolbar__group explorer-toolbar__group--search">
-                <div class="explorer-sidebar__block region-frame region-frame--tight">
-                  <p class="explorer-sidebar__label">Search</p>
-                  <div class="gooey-search" id="gooey-search">
-                    <div class="gooey-search__stage">
-                      <div class="gooey-search__results" id="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
-                      <button class="gooey-search__button" id="search-trigger" type="button">
-                        <span class="gooey-search__button-label" id="search-trigger-label">Search</span>
-                        <input
-                          id="search-input"
-                          class="gooey-search__input"
-                          type="search"
-                          placeholder="Title, author, venue, or year"
-                          autocomplete="off"
-                        />
-                      </button>
-                      <button class="gooey-search__icon" id="search-icon" type="button" aria-label="Toggle search">
-                        <span class="gooey-search__icon-search"></span>
-                        <span class="gooey-search__icon-close"></span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="explorer-toolbar__group explorer-toolbar__group--filters">
-                <div class="explorer-sidebar__block region-frame region-frame--tight">
-                  <p class="explorer-sidebar__label">Filters</p>
-                  <div class="explorer-sidebar__filters">
-                    <label class="field">
-                      <span>Year</span>
-                      <select id="year-filter">
-                        <option value="">All years</option>
-                      </select>
-                    </label>
-                    <label class="field">
-                      <span>Sort</span>
-                      <select id="sort-filter">
-                        <option value="newest">Newest first</option>
-                        <option value="oldest">Oldest first</option>
-                        <option value="title">Title A-Z</option>
-                      </select>
-                    </label>
-                  </div>
-                </div>
-              </div>
-              <div class="explorer-toolbar__group explorer-toolbar__group--meta">
-                <div class="explorer-sidebar__block explorer-sidebar__block--muted region-frame region-frame--tight">
-                  <p class="toolbar__hint">Focused browsing first. Expand only when you need more.</p>
-                </div>
-              </div>
-            </div>
-            <div class="explorer-results">
-              <div class="results-hero region-frame region-frame--tight" id="results-hero"></div>
-              <div class="publication-grid" id="publication-grid"></div>
-              <div class="archive-actions">
-                <button class="button button--ghost" id="load-more" type="button">Load more</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section region-frame reveal">
-          <div class="split-panels">
-            <div class="panel region-frame region-frame--tight">
-              <div class="section__header">
-                <p class="eyebrow">Experience</p>
-                <h2>Selected appointments.</h2>
-              </div>
-              <div class="timeline" id="experience-timeline"></div>
-            </div>
-            <div class="panel region-frame region-frame--tight">
-              <div class="section__header">
-                <p class="eyebrow">Education</p>
-                <h2>Academic path.</h2>
-              </div>
-              <div class="timeline" id="education-timeline"></div>
-            </div>
-          </div>
-        </section>
-      </main>
+    <div class="topbar-right">
+      <div class="quick-theme-bar" id="quick-theme-bar" role="group" aria-label="Quick theme switcher"></div>
+      <button id="btn-open-settings" class="icon-btn" title="Themes &amp; Visual Effects" aria-label="Open theme and visual effects drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
     </div>
+  </header>
 
-    <script type="module" src="app.js?v=dynamic6"></script>
-  </body>
+  <main class="container">
+    <!-- ==================== TAB 1: SPOTLIGHT COMMAND & PUBLICATION EXPLORER ==================== -->
+    <section id="tab-explore" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-explore">
+      <div id="search-stage" class="search-stage is-landing">
+        <div class="hero-intro">
+          <div class="hero-identity">
+            <img id="hero-portrait" class="hero-avatar" alt="Portrait of Isaac E. Weintraub" />
+            <div class="hero-kicker">
+              <span id="hero-role-badge" class="hero-role-badge"></span>
+            </div>
+          </div>
+          <h1 class="hero-headline">Explore guidance, games &amp; autonomy.</h1>
+          <p class="hero-subline" id="hero-subline"></p>
+        </div>
+
+        <!-- Unified Command Box -->
+        <form id="query-form" class="command-box" novalidate>
+          <div class="command-input-wrap">
+            <textarea
+              id="unified-query"
+              rows="2"
+              placeholder="Search titles, abstracts, co-authors, venues, or quoted phrases like &quot;Forward Pass&quot;…"
+              aria-label="Search publications by topic, author, title, or venue"
+            ></textarea>
+          </div>
+
+          <div class="command-bar">
+            <div class="command-pills">
+              <label class="pill-select-wrap" title="Filter by broad research category">
+                <span class="pill-prefix">Category</span>
+                <select id="opt-domain" aria-label="Filter by broad research category">
+                  <option value="">All Categories</option>
+                  <option value="Pursuit-Evasion">Pursuit-Evasion</option>
+                  <option value="Optimal Control">Optimal Control</option>
+                  <option value="Swarms & ISR">Swarms &amp; ISR</option>
+                  <option value="Guidance & Control">Guidance &amp; Control</option>
+                  <option value="Micro Air Vehicles">Micro Air Vehicles</option>
+                </select>
+              </label>
+
+              <button type="button" id="btn-toggle-opts-tray" class="pill-btn" aria-expanded="false" aria-controls="tray-opts">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+                <span>Filters &amp; Weights</span>
+                <span id="badge-opts-active" class="pill-badge hidden">0</span>
+              </button>
+
+              <button type="button" id="btn-browse-all" class="pill-btn">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                <span>All Archive</span>
+              </button>
+
+              <button type="button" id="btn-launch-plot" class="pill-btn">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><circle cx="9" cy="14" r="2" fill="currentColor"/><circle cx="14" cy="9" r="2" fill="currentColor"/><circle cx="18" cy="6" r="2" fill="currentColor"/><line x1="9" y1="14" x2="14" y2="9"/><line x1="14" y1="9" x2="18" y2="6"/></svg>
+                <span>Research Lineage Map</span>
+              </button>
+            </div>
+
+            <div class="command-submit-group">
+              <button type="button" id="btn-clear-form" class="pill-btn ghost-only hidden" title="Clear search">Clear</button>
+              <button type="submit" id="btn-run-query" class="btn-cta-inline">
+                <span>Search Archive</span>
+                <span class="kbd-chip" aria-hidden="true">↵</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Progressive Disclosure Tray: Ranking Strategy, Filters & Ring Weights -->
+          <div id="tray-opts" class="command-tray hidden">
+            <div class="opts-strategy-bar">
+              <div class="opts-strategy-group" role="group" aria-label="Ranking strategy presets">
+                <span class="opts-section-label">Rank By</span>
+                <button type="button" class="quick-chip active" data-rank-preset="balanced">Balanced</button>
+                <button type="button" class="quick-chip" data-rank-preset="freshness">Freshness First</button>
+                <button type="button" class="quick-chip" data-rank-preset="impact">Impact First</button>
+                <button type="button" class="quick-chip" data-rank-preset="query_strict">Query Match</button>
+              </div>
+              <button type="button" id="btn-reset-opts" class="text-btn">Reset Defaults</button>
+            </div>
+
+            <div class="tray-grid opts-grid">
+              <div class="opts-col">
+                <div class="opts-section-label">Archive Filters</div>
+                <div class="opts-filter-grid">
+                  <div class="field">
+                    <label for="opt-venue-group">Venue Family</label>
+                    <select id="opt-venue-group">
+                      <option value="">All Venues</option>
+                      <option value="AIAA">AIAA (SciTech, Aviation, JGCD, JAIS)</option>
+                      <option value="IEEE">IEEE (CDC, ACC, ICUAS, TAC)</option>
+                      <option value="Journal">Journals &amp; Transactions</option>
+                      <option value="Preprint">arXiv &amp; Preprints</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="opt-year">Publication Year</label>
+                    <select id="opt-year">
+                      <option value="">All Years</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="opt-coauthor">Co-Author</label>
+                    <select id="opt-coauthor">
+                      <option value="">Any Co-Author</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="toggle-grid">
+                  <label class="checkbox-row"><input type="checkbox" id="opt-pdf-only" /><span>PDF Available Only</span></label>
+                  <label class="checkbox-row"><input type="checkbox" id="opt-image-only" /><span>With Visual Figure</span></label>
+                  <label class="checkbox-row"><input type="checkbox" id="opt-lead-only" /><span>First Author Only</span></label>
+                </div>
+              </div>
+
+              <div class="opts-col">
+                <div class="opts-section-label">Ranking Blend Weights</div>
+                <div class="slider-pair">
+                  <div class="slider-row">
+                    <div class="slider-meta"><span>Query Relevance</span><strong id="val-w-query" class="tabular">50%</strong></div>
+                    <input type="range" id="opt-w-query" min="10" max="90" value="50" />
+                  </div>
+                  <div class="slider-row">
+                    <div class="slider-meta"><span>Freshness Ring</span><strong id="val-w-fresh" class="tabular">25%</strong></div>
+                    <input type="range" id="opt-w-fresh" min="0" max="70" value="25" />
+                  </div>
+                  <div class="slider-row">
+                    <div class="slider-meta"><span>Impact Ring</span><strong id="val-w-impact" class="tabular">25%</strong></div>
+                    <input type="range" id="opt-w-impact" min="0" max="70" value="25" />
+                  </div>
+                </div>
+                <div class="muted-xs" style="line-height:1.4">
+                  <strong>Outer Ring (Freshness):</strong> Recency · Recent Citation Velocity (2-yr) · Reference Currency<br />
+                  <strong>Inner Ring (Impact):</strong> Total Citations · Field-Weighted Impact (FWCI) · Internal Lineage Citations
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- One-Click Topic Starters (Landing State) -->
+        <div class="starter-row" id="starter-row">
+          <span class="starter-hint">Try:</span>
+          <button type="button" class="starter-chip" data-starter="relay">Cooperative Forward Pass</button>
+          <button type="button" class="starter-chip" data-starter="cbf">Control Barrier Evasion</button>
+          <button type="button" class="starter-chip" data-starter="dubins">Dubins Optimal Intercept</button>
+          <button type="button" class="starter-chip" data-starter="vonmoll">Von Moll Co-Authored</button>
+        </div>
+
+        <!-- Featured Spotlight Banner (Landing State) -->
+        <article class="spotlight-card" id="landing-spotlight">
+          <div class="spotlight-card__meta">
+            <span class="spotlight-pill">Featured Paper</span>
+            <span id="spotlight-venue" class="muted-xs tabular"></span>
+          </div>
+          <div class="spotlight-card__body">
+            <div class="spotlight-card__copy">
+              <h2 id="spotlight-title"></h2>
+              <p id="spotlight-summary"></p>
+            </div>
+            <div class="spotlight-card__actions">
+              <button type="button" id="btn-inspect-spotlight" class="btn btn-secondary btn-sm">Inspect</button>
+              <a id="spotlight-pdf-link" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Open PDF</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Live Telemetry Footer Pill (Landing State) -->
+        <div class="landing-footer" id="landing-footer">
+          <button type="button" id="btn-footer-explore" class="hero-pill" title="Open Full Publication Workspace">
+            <span class="hero-pill-dot" aria-hidden="true"></span>
+            <span id="hero-live-stats" class="tabular">Loading publication telemetry…</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== ACTIVE RESULTS WORKSPACE ==================== -->
+      <div id="results-workspace" class="results-workspace hidden">
+        <div class="results-ribbon">
+          <div class="ribbon-left">
+            <div class="mode-switcher" role="group" aria-label="Results view mode">
+              <button type="button" id="btn-mode-list" class="mode-btn active" aria-pressed="true">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span>Papers</span>
+              </button>
+              <button type="button" id="btn-mode-plot" class="mode-btn" aria-pressed="false">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><circle cx="9" cy="14" r="2" fill="currentColor"/><circle cx="14" cy="9" r="2" fill="currentColor"/><circle cx="18" cy="6" r="2" fill="currentColor"/><line x1="9" y1="14" x2="14" y2="9"/><line x1="14" y1="9" x2="18" y2="6"/></svg>
+                <span>Lineage Map</span>
+              </button>
+            </div>
+            <div class="kpi-inline" id="stat-chips" aria-live="polite"></div>
+          </div>
+
+          <div class="ribbon-right">
+            <button type="button" id="btn-export-bib" class="pill-btn" title="Copy BibTeX for visible papers">Copy BibTeX</button>
+            <button type="button" id="btn-back-landing" class="pill-btn" title="Collapse to landing stage">Spotlight</button>
+          </div>
+        </div>
+
+        <!-- Clean Filter Strip -->
+        <div id="filter-bar" class="filter-strip">
+          <div class="search-wrap">
+            <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="filter-search" aria-label="Quick filter results" placeholder="Refine by keyword, author, venue…" />
+          </div>
+          <select id="filter-domain" aria-label="Filter by broad category">
+            <option value="">All Categories</option>
+            <option value="Pursuit-Evasion">Pursuit-Evasion</option>
+            <option value="Optimal Control">Optimal Control</option>
+            <option value="Swarms & ISR">Swarms &amp; ISR</option>
+            <option value="Guidance & Control">Guidance &amp; Control</option>
+            <option value="Micro Air Vehicles">Micro Air Vehicles</option>
+          </select>
+          <select id="filter-venue" aria-label="Filter by venue family">
+            <option value="">All Venues</option>
+            <option value="AIAA">AIAA</option>
+            <option value="IEEE">IEEE</option>
+            <option value="Journal">Journals</option>
+            <option value="Preprint">arXiv / Preprints</option>
+            <option value="Other">Other</option>
+          </select>
+          <select id="filter-sort" aria-label="Sort papers">
+            <option value="newest" selected>Sort: Newest First</option>
+            <option value="relevance">Sort: Query Relevance</option>
+            <option value="freshness">Sort: Freshness Score</option>
+            <option value="impact">Sort: Impact Score</option>
+            <option value="citations">Sort: Most Cited</option>
+            <option value="oldest">Sort: Oldest First</option>
+          </select>
+          <div class="seg-control" role="group" aria-label="Card density">
+            <button type="button" id="btn-view-detailed" class="seg-btn active" aria-pressed="true">Cards</button>
+            <button type="button" id="btn-view-compact" class="seg-btn" aria-pressed="false">Compact</button>
+          </div>
+          <span id="filter-count-status" class="count-label tabular" aria-live="polite"></span>
+          <button type="button" id="btn-reset-filters" class="text-btn hidden">Reset</button>
+        </div>
+
+        <!-- 2D Research Lineage Map (Option 1: Clean 113-Paper Lineage + Optional Foundational Pillars + Click-to-Lock Side Rail) -->
+        <div id="scatter-stage" class="scatter-stage hidden">
+          <div class="scatter-toolbar">
+            <div class="constellation-meta">
+              <strong>Research Lineage Map</strong>
+              <span class="muted-xs">Your publications across time &amp; research categories · Hover to preview · Click any node to lock &amp; walk its citation lineage</span>
+            </div>
+            <div class="scatter-presets" role="group" aria-label="Lineage map controls">
+              <label class="checkbox-row" style="font-size:12px" title="Show the top 31 foundational external papers cited 5 or more times across your archive">
+                <input type="checkbox" id="plot-show-pillars" />
+                <span>Foundational Pillars (≥5×)</span>
+              </label>
+              <label class="checkbox-row" style="font-size:12px">
+                <input type="checkbox" id="plot-show-my-edges" checked />
+                <span>Lineage Links</span>
+              </label>
+              <button type="button" id="btn-plot-unlock" class="pill-btn hidden" style="padding:4px 10px;font-size:11.5px">Clear Lock</button>
+            </div>
+          </div>
+
+          <div id="lineage-layout" class="lineage-layout">
+            <div id="scatter-mount" class="lineage-canvas-wrap">
+              <canvas id="lineage-canvas" class="lineage-canvas"></canvas>
+            </div>
+            <aside id="lineage-rail" class="lineage-rail hidden" aria-label="Locked paper lineage details"></aside>
+          </div>
+
+          <div class="scatter-legend">
+            <span><i class="lg-dot lg-my-paper"></i>Isaac E. Weintraub Paper (sized by citations)</span>
+            <span><i class="lg-line lg-line-my"></i>Internal Lineage Link</span>
+            <span id="legend-pillar-dot" class="hidden"><i class="lg-dot lg-ext-paper"></i>Foundational External Pillar</span>
+            <span id="legend-pillar-line" class="hidden"><i class="lg-line lg-line-ext"></i>Foundational Reference Link</span>
+            <span id="plot-network-counts" class="muted-xs tabular" style="margin-left:auto"></span>
+          </div>
+          <div id="scatter-tooltip" class="constellation-tooltip hidden" aria-hidden="true"></div>
+        </div>
+
+        <!-- Paper Results List -->
+        <div id="papers-list" class="candidates-list"></div>
+        <div id="load-more-wrap" class="load-more-wrap hidden">
+          <button type="button" id="btn-load-more" class="btn btn-secondary">Load More Papers</button>
+        </div>
+      </div>
+
+      <!-- Floating Bottom Reading List Dock (appears when >= 1 paper is pinned) -->
+      <div id="floating-reading-dock" class="floating-dock hidden" role="region" aria-label="Pinned reading list">
+        <div class="dock-left">
+          <span class="dock-badge">Reading List</span>
+          <span id="dock-caption" class="dock-caption tabular">0 papers pinned</span>
+        </div>
+        <div class="action-group">
+          <button type="button" id="btn-dock-bibtex" class="btn btn-primary btn-sm">Copy BibTeX</button>
+          <button type="button" id="btn-dock-filter" class="btn btn-ghost btn-sm">Show Pinned</button>
+          <button type="button" id="btn-dock-clear" class="text-btn">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PROFILE, RESEARCH FOCUS & CAPABILITIES ==================== -->
+    <section id="tab-profile" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-profile">
+      <div class="surface-card page-card">
+        <div class="profile-hero-grid">
+          <div class="profile-portrait-wrap">
+            <img id="profile-portrait" class="profile-portrait" alt="Portrait of Isaac E. Weintraub" />
+          </div>
+          <div class="profile-hero-copy">
+            <span class="eyebrow-tag">Mission Autonomy Technical Lead</span>
+            <h2 id="profile-name">Isaac E. Weintraub</h2>
+            <p id="profile-institute" class="profile-institute"></p>
+            <p id="profile-summary" class="profile-summary"></p>
+            <div class="profile-kpi-row" id="profile-kpis"></div>
+            <div class="action-group" style="margin-top:16px">
+              <button type="button" id="btn-profile-to-explore" class="btn btn-primary">Explore Publications →</button>
+              <a id="profile-scholar-btn" class="btn btn-secondary" href="https://scholar.google.com/citations?user=Re7-TLgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="page-head">
+          <div>
+            <h3>Research Pillars</h3>
+            <p class="muted-xs">Click any research area to jump directly into matching papers.</p>
+          </div>
+        </div>
+        <div class="pillar-grid" id="research-pillars"></div>
+
+        <div class="section-divider"></div>
+
+        <div class="page-head">
+          <div>
+            <h3>Technical Capabilities</h3>
+            <p class="muted-xs">Analysis, guidance, simulation, and flight-tested experimental autonomy.</p>
+          </div>
+        </div>
+        <div class="pillar-grid" id="capabilities-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CAREER TRAJECTORY & GOOGLE SCHOLAR METRICS ==================== -->
+    <section id="tab-timeline" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-timeline">
+      <div class="surface-card page-card">
+        <div class="page-head">
+          <div>
+            <h2>Google Scholar Metrics &amp; Career Trajectory</h2>
+            <p class="muted-xs">Citation momentum, H-index &amp; i10-index progression, appointments, and academic background.</p>
+          </div>
+          <a id="scholar-profile-link" class="pill-btn" href="https://scholar.google.com/citations?user=Re7-TLgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
+            <span>Google Scholar Profile ↗</span>
+          </a>
+        </div>
+
+        <!-- Google Scholar KPI Summary Strip -->
+        <div id="scholar-kpi-strip" class="scholar-kpi-grid"></div>
+
+        <!-- Interactive Google Scholar Plots -->
+        <div class="scholar-plots-grid">
+          <div class="analytics-card">
+            <div class="plot-card-head">
+              <div>
+                <div class="opts-section-label">Citations per Year &amp; Cumulative Growth</div>
+                <div class="muted-xs">Bars = annual Google Scholar citations · Line = cumulative total</div>
+              </div>
+              <span id="scholar-peak-badge" class="badge badge-domain tabular"></span>
+            </div>
+            <div id="scholar-cites-chart" class="scholar-svg-wrap"></div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="plot-card-head">
+              <div>
+                <div class="opts-section-label">H-Index &amp; i10-Index Trajectory</div>
+                <div class="muted-xs">Annual growth of h-index and i10-index across published works</div>
+              </div>
+              <span id="scholar-h-badge" class="badge badge-aiaa tabular"></span>
+            </div>
+            <div id="scholar-index-chart" class="scholar-svg-wrap"></div>
+          </div>
+        </div>
+
+        <div class="analytics-strip">
+          <div class="analytics-card">
+            <div class="opts-section-label">Publications by Year (click bar to filter)</div>
+            <div id="year-bars" class="year-bars"></div>
+          </div>
+          <div class="analytics-card">
+            <div class="opts-section-label">Top Co-Authors (click to filter)</div>
+            <div id="coauthor-chips" class="coauthor-chips"></div>
+          </div>
+        </div>
+
+        <div class="trajectory-grid">
+          <div>
+            <div class="opts-section-label" style="margin-bottom:12px">Appointments</div>
+            <div id="experience-timeline" class="timeline-stack"></div>
+          </div>
+          <div>
+            <div class="opts-section-label" style="margin-bottom:12px">Education</div>
+            <div id="education-timeline" class="timeline-stack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SLIDE-OVER THEME & VISUAL EFFECTS DRAWER ==================== -->
+  <div id="settings-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="drawer-backdrop" data-close-drawer="settings-drawer"></div>
+    <aside class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h3 id="settings-title">Themes &amp; Visual Effects</h3>
+          <div class="muted-xs">Live multi-theme engine &amp; interactive backdrop controls</div>
+        </div>
+        <button type="button" class="icon-close" data-close-drawer="settings-drawer" aria-label="Close settings">&times;</button>
+      </div>
+      <div class="drawer-body settings-body">
+        <div class="settings-section">
+          <div class="insp-section-title">Color Theme (9 Built-In Themes)</div>
+          <div class="theme-card-grid" id="theme-card-grid" role="group" aria-label="Color theme"></div>
+        </div>
+
+        <div class="settings-section">
+          <div class="insp-section-title">3D Ambient Plasma &amp; Lightning Field</div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="set-ambient-3d" checked />
+            <span>Interactive 3D ambient horizon</span>
+          </label>
+
+          <div id="set-lightning-controls" class="lightning-box">
+            <div class="lightning-head">
+              <span class="muted-xs" style="font-weight:600">Background Lightning</span>
+              <div class="preset-row">
+                <button type="button" class="btn btn-ghost btn-xs" data-lightning-preset="off">Off</button>
+                <button type="button" class="btn btn-ghost btn-xs" data-lightning-preset="subtle">Subtle</button>
+                <button type="button" class="btn btn-ghost btn-xs" data-lightning-preset="default">Default</button>
+                <button type="button" class="btn btn-ghost btn-xs" data-lightning-preset="storm">Storm</button>
+                <button type="button" class="btn btn-ghost btn-xs" data-lightning-preset="max">Max</button>
+              </div>
+            </div>
+            <div class="slider-pair">
+              <div class="slider-row">
+                <div class="slider-meta"><span>Frequency</span><strong id="val-lightning-freq" class="tabular">100%</strong></div>
+                <input type="range" id="set-lightning-freq" min="0" max="300" step="10" value="100" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-meta"><span>Strength</span><strong id="val-lightning-strength" class="tabular">100%</strong></div>
+                <input type="range" id="set-lightning-strength" min="0" max="200" step="10" value="100" />
+              </div>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="set-reactive-lightning" checked />
+              <span>Reactive lightning on search, filter &amp; theme switches</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="set-click-lightning" checked />
+              <span>Click background to strike lightning</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== SLIDE-OVER PUBLICATION INSPECTOR DRAWER ==================== -->
+  <div id="inspector-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="insp-title">
+    <div class="drawer-backdrop" data-close-drawer="inspector-drawer"></div>
+    <aside class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span id="insp-badge" class="eyebrow-tag">Publication</span>
+          <h3 id="insp-title" class="insp-name">Paper</h3>
+        </div>
+        <button type="button" class="icon-close" data-close-drawer="inspector-drawer" aria-label="Close inspector">&times;</button>
+      </div>
+      <div id="inspector-body" class="drawer-body"></div>
+      <div id="inspector-footer" class="drawer-footer"></div>
+    </aside>
+  </div>
+
+  <!-- BamDone! Pop-Art Comic Starburst Layer -->
+  <div id="bam-burst-layer" class="bam-burst-layer" aria-hidden="true"></div>
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js?v=dyn-jais-6"></script>
+</body>
 </html>
