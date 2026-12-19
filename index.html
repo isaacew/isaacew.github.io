@@ -16,10 +16,13 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css?v=dyn-jais-5" />
+  <link rel="stylesheet" href="art-styles.css?v=art-5" />
 </head>
 <body>
-  <!-- Living Multi-Theme Three.js 3D Plasma & Lightning Horizon -->
+  <!-- Living Multi-Theme Three.js 3D Plasma & Lightning Horizon (Standard Themes) -->
   <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Bespoke Generative Movement Canvas (Modernist Art Styles) -->
+  <canvas id="art-backdrop-canvas" class="ambient-canvas hidden" aria-hidden="true"></canvas>
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <!-- ==================== ARCHITECTURAL FLOATING GLASS TOPBAR ==================== -->
@@ -52,6 +55,15 @@
 
     <div class="topbar-right">
       <div class="quick-theme-bar" id="quick-theme-bar" role="group" aria-label="Quick theme switcher"></div>
+      <button type="button" id="btn-open-art-styles" class="styles-trigger-btn" title="Open Modernist Art Styles Menu" aria-label="Open art styles gallery">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="8" height="8"/>
+          <rect x="13" y="3" width="8" height="8"/>
+          <rect x="3" y="13" width="8" height="8"/>
+          <circle cx="17" cy="17" r="4"/>
+        </svg>
+        <span>Art Styles</span>
+      </button>
       <button id="btn-open-settings" class="icon-btn" title="Themes &amp; Visual Effects" aria-label="Open theme and visual effects drawer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"/>
@@ -462,6 +474,26 @@
     </section>
   </main>
 
+  <!-- ==================== SLIDE-OVER ART STYLES GALLERY DRAWER ==================== -->
+  <div id="art-styles-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="art-styles-title">
+    <div class="drawer-backdrop" data-close-drawer="art-styles-drawer"></div>
+    <aside class="drawer-panel drawer-panel-wide">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow-tag">22 Modernist, Pop &amp; Kinetic Movements</span>
+          <h3 id="art-styles-title">Art Styles Gallery</h3>
+          <div class="muted-xs">Each movement replaces lightning with its own reactive generative artwork, geometry, and palette</div>
+        </div>
+        <button type="button" class="icon-close" data-close-drawer="art-styles-drawer" aria-label="Close art styles">&times;</button>
+      </div>
+      <div id="art-styles-body" class="drawer-body"></div>
+      <div class="drawer-footer">
+        <span id="art-style-active-label" class="muted-xs">Active: Nord</span>
+        <button type="button" id="btn-reset-default-nord" class="btn btn-ghost btn-sm">Return to Nord</button>
+      </div>
+    </aside>
+  </div>
+
   <!-- ==================== SLIDE-OVER THEME & VISUAL EFFECTS DRAWER ==================== -->
   <div id="settings-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="drawer-backdrop" data-close-drawer="settings-drawer"></div>
@@ -537,11 +569,19 @@
     </aside>
   </div>
 
+  <!-- Live Art Style Interactive Affordance Pill (visible when an Art Style is active) -->
+  <div id="art-hint-pill" class="art-hint-pill hidden" role="region" aria-label="Active art style interaction hint">
+    <strong id="art-hint-name"></strong>
+    <span class="art-hint-sep" aria-hidden="true">·</span>
+    <span id="art-hint-text"></span>
+    <button type="button" id="btn-art-next" class="art-hint-next" title="Cycle to next art movement">Next ↻</button>
+  </div>
+
   <!-- BamDone! Pop-Art Comic Starburst Layer -->
   <div id="bam-burst-layer" class="bam-burst-layer" aria-hidden="true"></div>
   <!-- Toast Feedback -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="app.js?v=dyn-jais-6"></script>
+  <script type="module" src="app.js?v=dyn-jais-12"></script>
 </body>
 </html>

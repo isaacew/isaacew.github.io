@@ -1,5 +1,7 @@
 import { education, experiences, profile, skills } from './site-data.js';
 import { AmbientField } from './constellation.js';
+import { ART_STYLE_GROUPS, ART_STYLE_THEMES } from './art-styles.js';
+import { ArtBackdropEngine } from './art-backdrop.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -15,6 +17,8 @@ const THEMES = {
   'neon-glam': { name: 'Neon Glam', subtitle: 'Fuchsia & Velvet', scheme: 'dark', bg: '#0b0613', primary: '#ff47b8', clear: '#38f2ff' },
   bamdone: { name: 'BamDone!', subtitle: 'Pop-Art Halftone', scheme: 'light', bg: '#ffdf38', primary: '#ff5500', clear: '#059669' },
 };
+
+const ALL_THEMES = { ...THEMES, ...ART_STYLE_THEMES };
 
 const QUICK_THEME_KEYS = ['nord', 'dark', 'light', 'oxblood', 'oil-slick', 'gruvbox', 'neon-glam', 'bamdone'];
 
@@ -107,6 +111,7 @@ const state = {
 };
 
 let ambientField = null;
+let artBackdrop = null;
 let toastTimer = null;
 let lastBamAt = 0;
 let bamUid = 0;
@@ -526,17 +531,26 @@ function buildStarburstPolygon(cx, cy, spikes, outerRx, outerRy, innerRx, innerR
   return pts.join(' ');
 }
 
+const LICHTENSTEIN_PALETTES = [
+  { outer: '#e11d2e', inner: '#ffe01b', text: '#ffffff', accent: '#0057b8' },
+  { outer: '#0057b8', inner: '#ffe01b', text: '#e11d2e', accent: '#e11d2e' },
+  { outer: '#ffe01b', inner: '#ffffff', text: '#e11d2e', accent: '#0057b8' },
+];
+const LICHTENSTEIN_WORDS = ['WHAAM!', 'CRACK!', 'VAROOM!', 'BLAM!', 'TAKKA!'];
+
 function triggerBamBurst(category = 'click', { word = '', x = null, y = null, force = false } = {}) {
-  if (!force && state.theme !== 'bamdone') return;
+  const isPop = state.theme === 'ben-day-pop';
+  if (!force && state.theme !== 'bamdone' && !isPop) return;
   const layer = $('#bam-burst-layer');
   if (!layer) return;
   const now = performance.now();
   if (!force && now - lastBamAt < 220) return;
   lastBamAt = now;
 
-  const list = BAM_WORDS[category] || BAM_WORDS.click;
+  const list = isPop ? LICHTENSTEIN_WORDS : (BAM_WORDS[category] || BAM_WORDS.click);
   const text = word || list[Math.floor(Math.random() * list.length)];
-  const pal = BAM_PALETTES[bamUid % BAM_PALETTES.length];
+  const pals = isPop ? LICHTENSTEIN_PALETTES : BAM_PALETTES;
+  const pal = pals[bamUid % pals.length];
   const patId = `bam-ht-${++bamUid}`;
   const rot = (Math.random() * 18 - 9).toFixed(1);
   const vw = window.innerWidth || 1200;
@@ -570,9 +584,42 @@ function triggerBamBurst(category = 'click', { word = '', x = null, y = null, fo
   setTimeout(() => node.remove(), 960);
 }
 
-// ==================== THEME & 3D LIGHTNING ENGINE ====================
+// ==================== THEME, 3D LIGHTNING & BESPOKE ART BACKDROP ENGINE ====================
+function syncActiveBackdrop() {
+  const isArtStyle = Boolean(ART_STYLE_THEMES[state.theme]);
+  const threeCanvas = $('#ambient-canvas');
+  const artCanvas = $('#art-backdrop-canvas');
+
+  if (!state.ambientEnabled) {
+    threeCanvas?.classList.add('hidden');
+    artCanvas?.classList.add('hidden');
+    ambientField?.pause();
+    artBackdrop?.pause();
+    return;
+  }
+
+  if (isArtStyle) {
+    threeCanvas?.classList.add('hidden');
+    ambientField?.pause();
+    artCanvas?.classList.remove('hidden');
+    artBackdrop?.setStyle(state.theme);
+    artBackdrop?.start();
+  } else {
+    artCanvas?.classList.add('hidden');
+    artBackdrop?.pause();
+    threeCanvas?.classList.remove('hidden');
+    ambientField?.setTheme(state.theme);
+    ambientField?.start();
+  }
+}
+
 function pulseBackdrop(intensity = 0.7) {
-  if (!state.reactiveLightning || !ambientField || !state.ambientEnabled) return;
+  if (!state.reactiveLightning || !state.ambientEnabled) return;
+  if (ART_STYLE_THEMES[state.theme]) {
+    artBackdrop?.triggerSurge(intensity);
+    return;
+  }
+  if (!ambientField) return;
   if (typeof ambientField.triggerActionSurge === 'function') {
     ambientField.triggerActionSurge(intensity);
   } else if (typeof ambientField.pulse === 'function') {
@@ -581,8 +628,9 @@ function pulseBackdrop(intensity = 0.7) {
 }
 
 function applyTheme(themeKey, { announce = false } = {}) {
-  const key = THEMES[themeKey] ? themeKey : 'nord';
-  const meta = THEMES[key];
+  const key = ALL_THEMES[themeKey] ? themeKey : 'nord';
+  const meta = ALL_THEMES[key];
+  const isArtStyle = Boolean(ART_STYLE_THEMES[key]);
   state.theme = key;
   document.documentElement.setAttribute('data-theme', key);
   localStorage.setItem('iw_theme_v2', key);
@@ -593,7 +641,22 @@ function applyTheme(themeKey, { announce = false } = {}) {
     btn.setAttribute('aria-pressed', String(active));
   });
 
-  ambientField?.setTheme(key);
+  $('#btn-open-art-styles')?.classList.toggle('is-art-active', isArtStyle);
+  const activeLbl = $('#art-style-active-label');
+  if (activeLbl) activeLbl.textContent = `Active: ${meta.name}`;
+
+  const hintPill = $('#art-hint-pill');
+  if (hintPill) {
+    if (isArtStyle) {
+      $('#art-hint-name').textContent = meta.name;
+      $('#art-hint-text').textContent = meta.subtitle;
+      hintPill.classList.remove('hidden');
+    } else {
+      hintPill.classList.add('hidden');
+    }
+  }
+
+  syncActiveBackdrop();
   if (state.viewMode === 'plot') renderReferencePlot();
   if (state.isWorkspaceActive && state.viewMode === 'list') renderPapersList();
   if (state.metricsData) renderScholarCharts();
@@ -602,7 +665,7 @@ function applyTheme(themeKey, { announce = false } = {}) {
   if (key === 'bamdone' && announce) {
     triggerBamBurst('pin', { word: 'BAM! DONE!', force: true });
   }
-  if (announce) showToast(`Theme switched to ${meta.name}`);
+  if (announce) showToast(`Style switched to ${meta.name}`);
 }
 
 function applyLightningSettings(freqPct, strPct) {
@@ -629,12 +692,7 @@ function applyAmbientToggle(enabled) {
   localStorage.setItem('iw_ambient_3d', state.ambientEnabled ? '1' : '0');
   $('#set-ambient-3d').checked = state.ambientEnabled;
   $('#set-lightning-controls')?.classList.toggle('is-dimmed', !state.ambientEnabled);
-  const canvas = $('#ambient-canvas');
-  if (canvas) canvas.classList.toggle('hidden', !state.ambientEnabled);
-  if (ambientField) {
-    if (state.ambientEnabled) ambientField.start();
-    else ambientField.pause();
-  }
+  syncActiveBackdrop();
 }
 
 function renderThemeSelectors() {
@@ -660,6 +718,35 @@ function renderThemeSelectors() {
       .join('');
   }
 
+  const artBody = $('#art-styles-body');
+  if (artBody) {
+    artBody.innerHTML = ART_STYLE_GROUPS.map((groupName) => {
+      const entries = Object.entries(ART_STYLE_THEMES).filter(([, s]) => s.group === groupName);
+      const cards = entries
+        .map(([key, s]) => {
+          const bars = (s.swatches || [s.bg, s.primary, s.clear])
+            .map((hex) => `<span style="background:${hex}"></span>`)
+            .join('');
+          return `
+            <button type="button" class="art-style-card ${key === state.theme ? 'active' : ''}" data-set-theme="${key}" aria-pressed="${key === state.theme}">
+              <span class="art-style-preview" aria-hidden="true">${bars}</span>
+              <span class="art-style-meta">
+                <strong>${esc(s.name)}</strong>
+                <small>${esc(s.subtitle)}</small>
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+      return `
+        <section class="style-group-block">
+          <div class="insp-section-title" style="margin-bottom:0">${esc(groupName)}</div>
+          <div class="style-gallery-grid">${cards}</div>
+        </section>
+      `;
+    }).join('');
+  }
+
   $$('[data-set-theme]').forEach((btn) => {
     btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme, { announce: true }));
   });
@@ -669,7 +756,7 @@ function renderThemeSelectors() {
 function renderScoreRing(pub) {
   const fresh = pub.freshnessScore;
   const imp = pub.impactScore;
-  const themeMeta = THEMES[state.theme] || THEMES.nord;
+  const themeMeta = ALL_THEMES[state.theme] || ALL_THEMES.nord;
 
   const rOut = 25.5;
   const cOut = 2 * Math.PI * rOut;
@@ -753,7 +840,7 @@ function renderPapersList() {
   const visible = items.slice(0, state.visibleCount);
   const hlTokens = state.activeTokens || [];
   listEl.innerHTML = visible
-    .map((pub) => {
+    .map((pub, cardIdx) => {
       const pinned = state.pinned.has(pub.id);
       const compactClass = state.density === 'compact' ? 'is-compact' : '';
       const thumbHtml = pub.imagePath
@@ -762,8 +849,9 @@ function renderPapersList() {
       const primaryLink = pub.pdfPath || pub.url || '';
       const linkText = pub.pdfPath ? 'PDF' : pub.url ? 'DOI' : '';
 
+      const gridCoord = `${String.fromCharCode(65 + (cardIdx % 8))}${Math.floor(cardIdx / 8) + 1}`;
       return `
-        <article class="cand-card ${compactClass} ${pinned ? 'is-pinned' : ''}" data-paper-id="${esc(pub.id)}">
+        <article class="cand-card ${compactClass} ${pinned ? 'is-pinned' : ''}" data-paper-id="${esc(pub.id)}" data-grid-coord="${gridCoord}" style="--card-i:${cardIdx}">
           ${renderScoreRing(pub)}
           <div class="cand-main">
             <div class="cand-top-badges">
@@ -2268,12 +2356,21 @@ function bindEvents() {
 
   // Drawers
   $('#btn-open-settings').addEventListener('click', () => $('#settings-drawer').classList.remove('hidden'));
+  $('#btn-open-art-styles')?.addEventListener('click', () => $('#art-styles-drawer').classList.remove('hidden'));
+  $('#btn-reset-default-nord')?.addEventListener('click', () => applyTheme('nord', { announce: true }));
+  $('#btn-art-next')?.addEventListener('click', () => {
+    const keys = Object.keys(ART_STYLE_THEMES);
+    const idx = keys.indexOf(state.theme);
+    const next = keys[(idx + 1) % keys.length];
+    applyTheme(next, { announce: true });
+  });
   $$('[data-close-drawer]').forEach((el) => {
     el.addEventListener('click', () => closeDrawer(el.dataset.closeDrawer));
   });
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeDrawer('settings-drawer');
+      closeDrawer('art-styles-drawer');
       closeDrawer('inspector-drawer');
     }
   });
@@ -2309,8 +2406,12 @@ function bindEvents() {
     if (e.target.closest('button, a, input, select, textarea, .command-box, .cand-card, .drawer-panel, .surface-card, .spotlight-card, .filter-strip, .floating-dock, .scatter-stage')) {
       return;
     }
-    if (state.theme === 'bamdone') {
-      triggerBamBurst('click', { x: e.clientX, y: e.clientY });
+    if (state.theme === 'bamdone' || state.theme === 'ben-day-pop') {
+      triggerBamBurst('click', { x: e.clientX, y: e.clientY, force: state.theme === 'ben-day-pop' });
+    }
+    if (ART_STYLE_THEMES[state.theme] && state.ambientEnabled && artBackdrop) {
+      artBackdrop.triggerImpulse(e.clientX, e.clientY, 1.0);
+      return;
     }
     if (state.clickLightning && state.ambientEnabled && ambientField) {
       if (typeof ambientField.strikeAtClientPoint === 'function') {
@@ -2330,6 +2431,14 @@ async function init() {
       ambientField = new AmbientField(ambientCanvas);
     } catch {
       ambientField = null;
+    }
+  }
+  const artCanvas = $('#art-backdrop-canvas');
+  if (artCanvas) {
+    try {
+      artBackdrop = new ArtBackdropEngine(artCanvas);
+    } catch {
+      artBackdrop = null;
     }
   }
 

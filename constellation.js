@@ -1,6 +1,7 @@
 /* Isaac Weintraub Research Archive — Multi-Theme Three.js Horizon Field & 3D Publication Constellation */
 
 import * as THREE from "./libs/three.module.min.js";
+import { ART_AMBIENT_PALETTES } from "./art-styles.js";
 
 function webglSupported() {
   try {
@@ -564,8 +565,9 @@ const AMBIENT_THEME_PALETTES = {
 };
 
 function resolveAmbientPalette(themeOrIsDark) {
-  if (typeof themeOrIsDark === "string" && AMBIENT_THEME_PALETTES[themeOrIsDark]) {
-    return AMBIENT_THEME_PALETTES[themeOrIsDark];
+  if (typeof themeOrIsDark === "string") {
+    if (AMBIENT_THEME_PALETTES[themeOrIsDark]) return AMBIENT_THEME_PALETTES[themeOrIsDark];
+    if (ART_AMBIENT_PALETTES[themeOrIsDark]) return ART_AMBIENT_PALETTES[themeOrIsDark];
   }
   if (themeOrIsDark === false) return AMBIENT_THEME_PALETTES.light;
   return AMBIENT_THEME_PALETTES.dark;

@@ -1,0 +1,1602 @@
+/* ==========================================================================
+   Modernist & Abstract Art-Style Themes (16 Movement-Based Page Styles)
+   Loaded alongside styles.css on branch "more-themes".
+   Each style defines both color tokens AND distinct architectural geometry,
+   borders, backgrounds, shadows, and typographic personality.
+   ========================================================================== */
+
+/* ==================== 1. BAUHAUS FUNCTIONALISM ==================== */
+[data-theme="bauhaus-functional"] {
+  --bg: #f2efe9;
+  --bg-elevated: #faf8f4;
+  --bg-solid: #ffffff;
+  --bg-subtle: #e7e2d8;
+  --bg-glass: rgba(242, 239, 233, 0.94);
+  --border: #1c1917;
+  --border-strong: #141414;
+  --text: #292524;
+  --text-strong: #111111;
+  --muted: #57534e;
+  --muted-2: #78716c;
+  --primary: #d62828;
+  --primary-ink: #ffffff;
+  --primary-hover: #b91c1c;
+  --primary-soft: rgba(214, 40, 40, 0.12);
+  --primary-border: #d62828;
+  --primary-glow: 3px 3px 0 #141414;
+  --clear-bg: rgba(29, 78, 216, 0.12);
+  --clear-fg: #1d4ed8;
+  --warn-bg: rgba(234, 179, 8, 0.22);
+  --warn-fg: #a16207;
+  --conflict-bg: rgba(214, 40, 40, 0.13);
+  --conflict-fg: #b91c1c;
+  --cited-bg: rgba(20, 20, 20, 0.08);
+  --cited-fg: #141414;
+  --track: #d6d3cd;
+  --input-bg: #ffffff;
+  --shadow-sm: 2px 2px 0 #141414;
+  --shadow-md: 4px 4px 0 #141414;
+  --shadow-lg: 6px 6px 0 #141414;
+  --focus-ring: 0 0 0 2.5px #1d4ed8;
+  --aurora-1: rgba(214, 40, 40, 0.08);
+  --aurora-2: rgba(29, 78, 216, 0.07);
+  --aurora-3: rgba(234, 179, 8, 0.1);
+}
+[data-theme="bauhaus-functional"] body {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+[data-theme="bauhaus-functional"] .command-box,
+[data-theme="bauhaus-functional"] .cand-card,
+[data-theme="bauhaus-functional"] .surface-card.page-card,
+[data-theme="bauhaus-functional"] .spotlight-card,
+[data-theme="bauhaus-functional"] .filter-strip,
+[data-theme="bauhaus-functional"] .scatter-stage,
+[data-theme="bauhaus-functional"] .drawer-panel {
+  border-radius: 2px;
+  border: 2px solid #141414;
+  box-shadow: var(--art-shadow-x, 4px) var(--art-shadow-y, 4px) 0 #141414;
+}
+[data-theme="bauhaus-functional"] .topbar {
+  border-bottom: 3px solid #141414;
+  box-shadow: inset 0 -4px 0 #eab308;
+}
+[data-theme="bauhaus-functional"] .tab-btn.active {
+  background: #141414;
+  color: #ffffff;
+  border-radius: 0;
+}
+[data-theme="bauhaus-functional"] .tabs {
+  border-radius: 0;
+  border: 2px solid #141414;
+}
+[data-theme="bauhaus-functional"] .hero-headline,
+[data-theme="bauhaus-functional"] .brand-title,
+[data-theme="bauhaus-functional"] .page-head h2,
+[data-theme="bauhaus-functional"] .page-head h3 {
+  text-transform: lowercase;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+[data-theme="bauhaus-functional"] .brand-mark {
+  border-radius: 0;
+  border: 2px solid #141414;
+}
+
+/* ==================== 2. LYRICAL GEOMETRY ==================== */
+[data-theme="lyrical-geometry"] {
+  --bg: #131624;
+  --bg-elevated: rgba(24, 29, 48, 0.9);
+  --bg-solid: #181d30;
+  --bg-subtle: #222944;
+  --bg-glass: rgba(19, 22, 36, 0.86);
+  --border: rgba(244, 180, 26, 0.2);
+  --border-strong: rgba(56, 189, 248, 0.36);
+  --text: #dce3f0;
+  --text-strong: #f8fafc;
+  --muted: #93a3c0;
+  --muted-2: #647491;
+  --primary: #f4b41a;
+  --primary-ink: #131624;
+  --primary-hover: #fbca4b;
+  --primary-soft: rgba(244, 180, 26, 0.16);
+  --primary-border: rgba(244, 180, 26, 0.45);
+  --primary-glow: 0 8px 26px rgba(244, 180, 26, 0.25);
+  --clear-bg: rgba(56, 189, 248, 0.15);
+  --clear-fg: #38bdf8;
+  --warn-bg: rgba(244, 180, 26, 0.18);
+  --warn-fg: #f4b41a;
+  --conflict-bg: rgba(230, 57, 70, 0.18);
+  --conflict-fg: #ff6b78;
+  --cited-bg: rgba(167, 139, 250, 0.18);
+  --cited-fg: #c4b5fd;
+  --track: #2a3354;
+  --input-bg: #101320;
+  --shadow-sm: 0 3px 10px rgba(6, 9, 20, 0.45);
+  --shadow-md: 0 16px 38px rgba(6, 9, 20, 0.58);
+  --shadow-lg: 0 28px 72px rgba(6, 9, 20, 0.78);
+  --focus-ring: 0 0 0 2.5px rgba(244, 180, 26, 0.45);
+  --aurora-1: rgba(244, 180, 26, 0.13);
+  --aurora-2: rgba(230, 57, 70, 0.12);
+  --aurora-3: rgba(56, 189, 248, 0.11);
+}
+[data-theme="lyrical-geometry"] body {
+  background-image:
+    radial-gradient(circle at 12% 24%, rgba(230, 57, 70, 0.14) 0, rgba(230, 57, 70, 0.14) 70px, transparent 71px),
+    radial-gradient(circle at 88% 18%, rgba(244, 180, 26, 0.13) 0, rgba(244, 180, 26, 0.13) 96px, transparent 97px),
+    linear-gradient(128deg, transparent 48.5%, rgba(56, 189, 248, 0.08) 49%, transparent 49.5%);
+}
+[data-theme="lyrical-geometry"] .cand-card,
+[data-theme="lyrical-geometry"] .spotlight-card {
+  border-left: 4px solid #e63946;
+  border-radius: 18px 6px 18px 6px;
+}
+
+/* ==================== 3. CHROMATIC SQUARE ==================== */
+[data-theme="chromatic-square"] {
+  --bg: #ebe4d8;
+  --bg-elevated: #f5f0e6;
+  --bg-solid: #faf6ee;
+  --bg-subtle: #dfd5c5;
+  --bg-glass: rgba(235, 228, 216, 0.92);
+  --border: rgba(124, 45, 18, 0.22);
+  --border-strong: rgba(124, 45, 18, 0.42);
+  --text: #3a291f;
+  --text-strong: #1f140d;
+  --muted: #6c5647;
+  --muted-2: #8e7767;
+  --primary: #c85a17;
+  --primary-ink: #fffaf3;
+  --primary-hover: #a8480f;
+  --primary-soft: rgba(200, 90, 23, 0.13);
+  --primary-border: rgba(200, 90, 23, 0.42);
+  --primary-glow: 0 0 0 4px #e5b869;
+  --clear-bg: rgba(43, 103, 119, 0.13);
+  --clear-fg: #2b6777;
+  --warn-bg: rgba(217, 119, 6, 0.16);
+  --warn-fg: #b45309;
+  --conflict-bg: rgba(153, 27, 27, 0.13);
+  --conflict-fg: #991b1b;
+  --cited-bg: rgba(124, 45, 18, 0.12);
+  --cited-fg: #7c2d12;
+  --track: #d4c7b3;
+  --input-bg: #fffdf9;
+  --shadow-sm: inset 0 0 0 3px #e7dac6, 0 2px 6px rgba(31, 20, 13, 0.08);
+  --shadow-md: inset 0 0 0 5px #e7dac6, 0 12px 28px rgba(31, 20, 13, 0.12);
+  --shadow-lg: inset 0 0 0 6px #dfd0b8, 0 22px 54px rgba(31, 20, 13, 0.18);
+  --focus-ring: 0 0 0 3px rgba(200, 90, 23, 0.35);
+  --aurora-1: rgba(217, 119, 6, 0.12);
+  --aurora-2: rgba(43, 103, 119, 0.09);
+  --aurora-3: rgba(200, 90, 23, 0.1);
+}
+[data-theme="chromatic-square"] .command-box,
+[data-theme="chromatic-square"] .cand-card,
+[data-theme="chromatic-square"] .surface-card.page-card,
+[data-theme="chromatic-square"] .spotlight-card,
+[data-theme="chromatic-square"] .scatter-stage {
+  border-radius: 0;
+  border: 0;
+  /* Josef Albers exact 1:2:3 flat nested square surround — ZERO drop shadow! */
+  box-shadow:
+    inset 0 0 0 3px var(--art-albers-inner, #b85322),
+    inset 0 0 0 8px var(--art-albers-mid, #d4863e),
+    inset 0 0 0 12px var(--art-albers-outer, #eac170);
+  padding: 20px 22px;
+}
+[data-theme="chromatic-square"] .brand-mark,
+[data-theme="chromatic-square"] .btn-primary,
+[data-theme="chromatic-square"] .btn-cta-inline {
+  border-radius: 0;
+  background: var(--art-albers-inner, #b85322);
+  border-color: var(--art-albers-inner, #b85322);
+  box-shadow: inset 0 0 0 2.5px var(--art-albers-outer, #eac170);
+}
+
+/* ==================== 4. NEOPLASTIC GRID ==================== */
+[data-theme="neoplastic-grid"] {
+  --bg: #faf9f5;
+  --bg-elevated: #ffffff;
+  --bg-solid: #ffffff;
+  --bg-subtle: #f1efe8;
+  --bg-glass: rgba(250, 249, 245, 0.96);
+  --border: #0a0a0a;
+  --border-strong: #0a0a0a;
+  --text: #141414;
+  --text-strong: #000000;
+  --muted: #4a4a4a;
+  --muted-2: #6e6e6e;
+  --primary: #dd1c1a;
+  --primary-ink: #ffffff;
+  --primary-hover: #b81513;
+  --primary-soft: #ffd100;
+  --primary-border: #0a0a0a;
+  --primary-glow: none;
+  --clear-bg: #dbeafe;
+  --clear-fg: #0047ab;
+  --warn-bg: #ffd100;
+  --warn-fg: #0a0a0a;
+  --conflict-bg: #fee2e2;
+  --conflict-fg: #dd1c1a;
+  --cited-bg: #f1efe8;
+  --cited-fg: #0a0a0a;
+  --track: #d4d4d4;
+  --input-bg: #ffffff;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --focus-ring: 0 0 0 3px #0047ab;
+  --aurora-1: transparent;
+  --aurora-2: transparent;
+  --aurora-3: transparent;
+}
+[data-theme="neoplastic-grid"] .topbar {
+  border-bottom: 4px solid #0a0a0a;
+  background: #ffffff;
+}
+[data-theme="neoplastic-grid"] .command-box,
+[data-theme="neoplastic-grid"] .cand-card,
+[data-theme="neoplastic-grid"] .surface-card.page-card,
+[data-theme="neoplastic-grid"] .spotlight-card,
+[data-theme="neoplastic-grid"] .filter-strip,
+[data-theme="neoplastic-grid"] .scatter-stage,
+[data-theme="neoplastic-grid"] .drawer-panel,
+[data-theme="neoplastic-grid"] .floating-dock,
+[data-theme="neoplastic-grid"] .btn,
+[data-theme="neoplastic-grid"] .pill-btn,
+[data-theme="neoplastic-grid"] .starter-chip,
+[data-theme="neoplastic-grid"] .tabs,
+[data-theme="neoplastic-grid"] .tab-btn,
+[data-theme="neoplastic-grid"] .mode-switcher,
+[data-theme="neoplastic-grid"] .mode-btn,
+[data-theme="neoplastic-grid"] .brand-mark {
+  border-radius: 0 !important;
+  border-color: #0a0a0a;
+}
+[data-theme="neoplastic-grid"] .command-box,
+[data-theme="neoplastic-grid"] .surface-card.page-card,
+[data-theme="neoplastic-grid"] .scatter-stage,
+[data-theme="neoplastic-grid"] .spotlight-card {
+  border: 3.5px solid #0a0a0a;
+  box-shadow: 7px 0 0 #0047ab, 0 7px 0 #ffd100;
+}
+[data-theme="neoplastic-grid"] .cand-card {
+  border: 3px solid #0a0a0a;
+}
+[data-theme="neoplastic-grid"] .cand-card:nth-child(3n+1) { border-left: 10px solid #dd1c1a; }
+[data-theme="neoplastic-grid"] .cand-card:nth-child(3n+2) { border-left: 10px solid #0047ab; }
+[data-theme="neoplastic-grid"] .cand-card:nth-child(3n) { border-left: 10px solid #ffd100; }
+
+/* ==================== 5. CONSTRUCTIVIST PRESS ==================== */
+[data-theme="constructivist-press"] {
+  --bg: #eee6d5;
+  --bg-elevated: #f5efe2;
+  --bg-solid: #f9f5eb;
+  --bg-subtle: #e2d6c0;
+  --bg-glass: rgba(238, 230, 213, 0.94);
+  --border: #1b1917;
+  --border-strong: #11100f;
+  --text: #221f1c;
+  --text-strong: #11100f;
+  --muted: #5a5248;
+  --muted-2: #7d7366;
+  --primary: #c81d11;
+  --primary-ink: #faf5ea;
+  --primary-hover: #a5160c;
+  --primary-soft: rgba(200, 29, 17, 0.14);
+  --primary-border: #c81d11;
+  --primary-glow: 4px 4px 0 #11100f;
+  --clear-bg: rgba(27, 25, 23, 0.1);
+  --clear-fg: #1b1917;
+  --warn-bg: rgba(217, 130, 43, 0.2);
+  --warn-fg: #9a4a06;
+  --conflict-bg: rgba(200, 29, 17, 0.16);
+  --conflict-fg: #b91c1c;
+  --cited-bg: rgba(27, 25, 23, 0.12);
+  --cited-fg: #1b1917;
+  --track: #cfc2aa;
+  --input-bg: #fcfaf4;
+  --shadow-sm: 3px 3px 0 #1b1917;
+  --shadow-md: 5px 5px 0 #1b1917;
+  --shadow-lg: 8px 8px 0 #c81d11;
+  --focus-ring: 0 0 0 2.5px #c81d11;
+  --aurora-1: rgba(200, 29, 17, 0.1);
+  --aurora-2: rgba(27, 25, 23, 0.08);
+  --aurora-3: rgba(217, 130, 43, 0.09);
+}
+[data-theme="constructivist-press"] body {
+  background-image: linear-gradient(135deg, rgba(200, 29, 17, 0.055) 25%, transparent 25%, transparent 50%, rgba(27, 25, 23, 0.04) 50%, rgba(27, 25, 23, 0.04) 75%, transparent 75%);
+  background-size: 56px 56px;
+}
+[data-theme="constructivist-press"] .command-box,
+[data-theme="constructivist-press"] .cand-card,
+[data-theme="constructivist-press"] .surface-card.page-card,
+[data-theme="constructivist-press"] .spotlight-card,
+[data-theme="constructivist-press"] .scatter-stage {
+  border-radius: 0;
+  border: 2.5px solid #1b1917;
+  box-shadow: 5px 5px 0 #1b1917;
+}
+[data-theme="constructivist-press"] .hero-headline,
+[data-theme="constructivist-press"] .page-head h2 {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+[data-theme="constructivist-press"] .topbar {
+  border-bottom: 4px solid #c81d11;
+}
+
+/* ==================== 6. SUPREMATIST VOID ==================== */
+[data-theme="suprematist-void"] {
+  --bg: #f7f5f0;
+  --bg-elevated: #ffffff;
+  --bg-solid: #ffffff;
+  --bg-subtle: #edeae2;
+  --bg-glass: rgba(247, 245, 240, 0.94);
+  --border: rgba(17, 17, 17, 0.16);
+  --border-strong: #111111;
+  --text: #262626;
+  --text-strong: #0a0a0a;
+  --muted: #5c5c5c;
+  --muted-2: #8a8a8a;
+  --primary: #111111;
+  --primary-ink: #ffffff;
+  --primary-hover: #b91c1c;
+  --primary-soft: rgba(17, 17, 17, 0.08);
+  --primary-border: #111111;
+  --primary-glow: none;
+  --clear-bg: rgba(185, 28, 28, 0.1);
+  --clear-fg: #b91c1c;
+  --warn-bg: rgba(212, 160, 23, 0.18);
+  --warn-fg: #926705;
+  --conflict-bg: rgba(185, 28, 28, 0.14);
+  --conflict-fg: #991b1b;
+  --cited-bg: rgba(30, 58, 138, 0.1);
+  --cited-fg: #1e3a8a;
+  --track: #d9d6ce;
+  --input-bg: #ffffff;
+  --shadow-sm: none;
+  --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.11);
+  --focus-ring: 0 0 0 2px #111111;
+  --aurora-1: transparent;
+  --aurora-2: transparent;
+  --aurora-3: transparent;
+}
+[data-theme="suprematist-void"] .command-box,
+[data-theme="suprematist-void"] .cand-card,
+[data-theme="suprematist-void"] .surface-card.page-card,
+[data-theme="suprematist-void"] .spotlight-card,
+[data-theme="suprematist-void"] .scatter-stage,
+[data-theme="suprematist-void"] .brand-mark {
+  border-radius: 0;
+}
+[data-theme="suprematist-void"] .spotlight-card {
+  border-top: 6px solid #111111;
+}
+[data-theme="suprematist-void"] .cand-card:hover {
+  border-color: #111111;
+  box-shadow: -5px 0 0 #b91c1c;
+}
+
+/* ==================== 7. INDUSTRIAL MINIMAL ==================== */
+[data-theme="industrial-minimal"] {
+  --bg: #ecece8;
+  --bg-elevated: #f5f5f2;
+  --bg-solid: #fafaf8;
+  --bg-subtle: #e0e0da;
+  --bg-glass: rgba(236, 236, 232, 0.9);
+  --border: rgba(30, 32, 34, 0.14);
+  --border-strong: rgba(30, 32, 34, 0.3);
+  --text: #2c2f33;
+  --text-strong: #141618;
+  --muted: #5d6268;
+  --muted-2: #848990;
+  --primary: #b4532a;
+  --primary-ink: #ffffff;
+  --primary-hover: #96411e;
+  --primary-soft: rgba(180, 83, 42, 0.12);
+  --primary-border: rgba(180, 83, 42, 0.42);
+  --primary-glow: none;
+  --clear-bg: rgba(59, 82, 102, 0.12);
+  --clear-fg: #3b5266;
+  --warn-bg: rgba(180, 83, 42, 0.15);
+  --warn-fg: #9a3412;
+  --conflict-bg: rgba(185, 28, 28, 0.12);
+  --conflict-fg: #991b1b;
+  --cited-bg: rgba(59, 82, 102, 0.14);
+  --cited-fg: #2b3f52;
+  --track: #d0d0ca;
+  --input-bg: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.1);
+  --focus-ring: 0 0 0 2px #b4532a;
+  --aurora-1: rgba(180, 83, 42, 0.06);
+  --aurora-2: rgba(59, 82, 102, 0.06);
+  --aurora-3: transparent;
+}
+[data-theme="industrial-minimal"] .command-box,
+[data-theme="industrial-minimal"] .cand-card,
+[data-theme="industrial-minimal"] .surface-card.page-card,
+[data-theme="industrial-minimal"] .spotlight-card,
+[data-theme="industrial-minimal"] .filter-strip,
+[data-theme="industrial-minimal"] .scatter-stage {
+  border-radius: 3px;
+  border-width: 1px;
+}
+[data-theme="industrial-minimal"] .cand-card {
+  border-left: 4px solid #b4532a;
+}
+
+/* ==================== 8. FLUORESCENT LIGHT ==================== */
+[data-theme="fluorescent-minimal"] {
+  --bg: #08090c;
+  --bg-elevated: rgba(14, 16, 22, 0.92);
+  --bg-solid: #0f1117;
+  --bg-subtle: #171a24;
+  --bg-glass: rgba(8, 9, 12, 0.86);
+  --border: rgba(0, 229, 255, 0.18);
+  --border-strong: rgba(255, 82, 168, 0.42);
+  --text: #d6dde8;
+  --text-strong: #ffffff;
+  --muted: #8492a6;
+  --muted-2: #586578;
+  --primary: #ff52a8;
+  --primary-ink: #08090c;
+  --primary-hover: #ff7cc0;
+  --primary-soft: rgba(255, 82, 168, 0.16);
+  --primary-border: rgba(255, 82, 168, 0.5);
+  --primary-glow: 0 0 24px rgba(255, 82, 168, 0.55);
+  --clear-bg: rgba(0, 229, 255, 0.14);
+  --clear-fg: #00e5ff;
+  --warn-bg: rgba(255, 230, 0, 0.16);
+  --warn-fg: #ffe600;
+  --conflict-bg: rgba(255, 82, 168, 0.18);
+  --conflict-fg: #ff69b4;
+  --cited-bg: rgba(168, 85, 247, 0.18);
+  --cited-fg: #c084fc;
+  --track: #222736;
+  --input-bg: #0b0d12;
+  --shadow-sm: 0 0 14px rgba(0, 229, 255, 0.12);
+  --shadow-md: 0 0 28px rgba(255, 82, 168, 0.16), 0 14px 36px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 0 42px rgba(0, 229, 255, 0.18), 0 26px 64px rgba(0, 0, 0, 0.8);
+  --focus-ring: 0 0 0 2.5px rgba(0, 229, 255, 0.55);
+  --aurora-1: rgba(255, 82, 168, 0.16);
+  --aurora-2: rgba(0, 229, 255, 0.15);
+  --aurora-3: rgba(255, 230, 0, 0.08);
+}
+[data-theme="fluorescent-minimal"] .topbar {
+  border-bottom: 2px solid var(--art-flavin-border, #00e5ff);
+  box-shadow: 0 2px 24px var(--art-flavin-glow, rgba(0, 229, 255, 0.35));
+}
+[data-theme="fluorescent-minimal"] .command-box,
+[data-theme="fluorescent-minimal"] .spotlight-card,
+[data-theme="fluorescent-minimal"] .surface-card.page-card,
+[data-theme="fluorescent-minimal"] .scatter-stage {
+  border-color: var(--art-flavin-border, rgba(0, 229, 255, 0.38));
+  box-shadow: 0 0 28px var(--art-flavin-glow, rgba(255, 82, 168, 0.22)), 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+[data-theme="fluorescent-minimal"] .cand-card:hover,
+[data-theme="fluorescent-minimal"] .command-box:focus-within {
+  border-color: var(--art-flavin-border, #ff52a8);
+  box-shadow: 0 0 32px var(--art-flavin-glow, rgba(255, 82, 168, 0.42)), inset 0 0 0 1px var(--art-flavin-border, #ff52a8);
+}
+[data-theme="fluorescent-minimal"] .btn-primary,
+[data-theme="fluorescent-minimal"] .btn-cta-inline,
+[data-theme="fluorescent-minimal"] .brand-mark {
+  background: var(--art-flavin-border, #ff52a8);
+  border-color: var(--art-flavin-border, #ff52a8);
+  box-shadow: 0 0 24px var(--art-flavin-glow, rgba(255, 82, 168, 0.55));
+}
+
+/* ==================== 9. QUIET PENCIL GRID ==================== */
+[data-theme="quiet-grid"] {
+  --bg: #f6f4ef;
+  --bg-elevated: rgba(252, 251, 248, 0.94);
+  --bg-solid: #fcfbf8;
+  --bg-subtle: #ebe7de;
+  --bg-glass: rgba(246, 244, 239, 0.9);
+  --border: rgba(90, 111, 130, 0.2);
+  --border-strong: rgba(90, 111, 130, 0.38);
+  --text: #3d464f;
+  --text-strong: #232a31;
+  --muted: #6c7782;
+  --muted-2: #96a0aa;
+  --primary: #5a6f82;
+  --primary-ink: #fcfbf8;
+  --primary-hover: #46596b;
+  --primary-soft: rgba(90, 111, 130, 0.11);
+  --primary-border: rgba(90, 111, 130, 0.36);
+  --primary-glow: none;
+  --clear-bg: rgba(122, 143, 123, 0.14);
+  --clear-fg: #526953;
+  --warn-bg: rgba(186, 152, 112, 0.18);
+  --warn-fg: #7d613f;
+  --conflict-bg: rgba(163, 100, 100, 0.14);
+  --conflict-fg: #874646;
+  --cited-bg: rgba(124, 114, 145, 0.14);
+  --cited-fg: #5b5073;
+  --track: #dedad0;
+  --input-bg: #ffffff;
+  --shadow-sm: none;
+  --shadow-md: 0 8px 24px rgba(35, 42, 49, 0.05);
+  --shadow-lg: 0 16px 42px rgba(35, 42, 49, 0.08);
+  --focus-ring: 0 0 0 2px rgba(90, 111, 130, 0.35);
+  --aurora-1: rgba(152, 166, 179, 0.1);
+  --aurora-2: rgba(201, 183, 164, 0.1);
+  --aurora-3: transparent;
+}
+[data-theme="quiet-grid"] body {
+  background-image:
+    linear-gradient(to right, rgba(90, 111, 130, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90, 111, 130, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+[data-theme="quiet-grid"] .command-box,
+[data-theme="quiet-grid"] .cand-card,
+[data-theme="quiet-grid"] .surface-card.page-card,
+[data-theme="quiet-grid"] .spotlight-card,
+[data-theme="quiet-grid"] .filter-strip {
+  border-radius: 0;
+  border: 1px solid rgba(90, 111, 130, 0.22);
+  box-shadow: none;
+}
+[data-theme="quiet-grid"] .cand-card:hover {
+  transform: none;
+  border-color: rgba(90, 111, 130, 0.55);
+  box-shadow: none;
+}
+
+/* ==================== 10. HARD-EDGE SIGNAL ==================== */
+[data-theme="hard-edge-signal"] {
+  --bg: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-solid: #ffffff;
+  --bg-subtle: #f3f4f6;
+  --bg-glass: rgba(255, 255, 255, 0.96);
+  --border: #111111;
+  --border-strong: #111111;
+  --text: #18181b;
+  --text-strong: #000000;
+  --muted: #52525b;
+  --muted-2: #71717a;
+  --primary: #007a3d;
+  --primary-ink: #ffffff;
+  --primary-hover: #005e2e;
+  --primary-soft: rgba(0, 122, 61, 0.12);
+  --primary-border: #007a3d;
+  --primary-glow: none;
+  --clear-bg: rgba(0, 87, 184, 0.12);
+  --clear-fg: #0057b8;
+  --warn-bg: rgba(230, 57, 70, 0.12);
+  --warn-fg: #c9202e;
+  --conflict-bg: rgba(230, 57, 70, 0.16);
+  --conflict-fg: #b91c1c;
+  --cited-bg: rgba(17, 17, 17, 0.08);
+  --cited-fg: #111111;
+  --track: #e4e4e7;
+  --input-bg: #ffffff;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --focus-ring: 0 0 0 2.5px #007a3d;
+  --aurora-1: transparent;
+  --aurora-2: transparent;
+  --aurora-3: transparent;
+}
+[data-theme="hard-edge-signal"] .command-box,
+[data-theme="hard-edge-signal"] .cand-card,
+[data-theme="hard-edge-signal"] .surface-card.page-card,
+[data-theme="hard-edge-signal"] .spotlight-card,
+[data-theme="hard-edge-signal"] .scatter-stage {
+  border-radius: 0;
+  border: 2px solid #111111;
+}
+[data-theme="hard-edge-signal"] .spotlight-card {
+  background: linear-gradient(125deg, #ffffff 74%, var(--art-hard-a, #007a3d) 74.2%, var(--art-hard-a, #007a3d) 87%, var(--art-hard-b, #0057b8) 87.2%);
+}
+[data-theme="hard-edge-signal"] .btn-primary,
+[data-theme="hard-edge-signal"] .btn-cta-inline,
+[data-theme="hard-edge-signal"] .brand-mark {
+  background: var(--art-hard-a, #007a3d);
+  border-color: #111111;
+  border-radius: 0;
+}
+[data-theme="hard-edge-signal"] .spotlight-card__actions .btn-secondary {
+  background: #ffffff;
+  color: #111111;
+}
+
+/* ==================== 11. LUMINOUS COLOR FIELD ==================== */
+[data-theme="luminous-field"] {
+  --bg: #16090e;
+  --bg-elevated: rgba(44, 15, 25, 0.86);
+  --bg-solid: #280e17;
+  --bg-subtle: #381522;
+  --bg-glass: rgba(22, 9, 14, 0.82);
+  --border: rgba(242, 204, 143, 0.16);
+  --border-strong: rgba(224, 122, 56, 0.36);
+  --text: #ebd7cb;
+  --text-strong: #fff5ec;
+  --muted: #b89186;
+  --muted-2: #8a645a;
+  --primary: #e07a38;
+  --primary-ink: #1a090d;
+  --primary-hover: #ee9459;
+  --primary-soft: rgba(224, 122, 56, 0.18);
+  --primary-border: rgba(224, 122, 56, 0.45);
+  --primary-glow: 0 10px 34px rgba(224, 122, 56, 0.32);
+  --clear-bg: rgba(212, 163, 115, 0.16);
+  --clear-fg: #f2cc8f;
+  --warn-bg: rgba(224, 122, 56, 0.2);
+  --warn-fg: #f4a261;
+  --conflict-bg: rgba(196, 54, 74, 0.24);
+  --conflict-fg: #ff7b89;
+  --cited-bg: rgba(192, 132, 151, 0.18);
+  --cited-fg: #e2a9bc;
+  --track: #4a1e2e;
+  --input-bg: #1c0a10;
+  --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 18px 46px rgba(0, 0, 0, 0.56);
+  --shadow-lg: 0 32px 84px rgba(0, 0, 0, 0.72);
+  --focus-ring: 0 0 0 2.5px rgba(224, 122, 56, 0.45);
+  --aurora-1: rgba(166, 38, 57, 0.26);
+  --aurora-2: rgba(224, 122, 56, 0.2);
+  --aurora-3: rgba(89, 22, 39, 0.28);
+}
+[data-theme="luminous-field"] body {
+  background-image: linear-gradient(180deg, var(--art-rothko-top, #3b1020) 0%, #1d0911 46%, var(--art-rothko-bot, #2c120d) 82%, #14080c 100%);
+}
+/* Rothko frameless contemplative surfaces — no hard rectangular box borders interrupting the luminous fields */
+[data-theme="luminous-field"] .command-box,
+[data-theme="luminous-field"] .cand-card,
+[data-theme="luminous-field"] .surface-card.page-card,
+[data-theme="luminous-field"] .spotlight-card,
+[data-theme="luminous-field"] .filter-strip {
+  border: 1px solid rgba(242, 204, 143, 0.06);
+  background: rgba(34, 11, 19, 0.56);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 22px 64px rgba(166, 38, 57, 0.24), inset 0 0 36px rgba(224, 122, 56, 0.08);
+  transition: transform 0.55s ease, box-shadow 0.55s ease, background 0.55s ease;
+}
+[data-theme="luminous-field"] .cand-card:hover {
+  background: rgba(54, 18, 28, 0.72);
+  box-shadow: 0 26px 72px rgba(224, 122, 56, 0.34), inset 0 0 42px rgba(242, 204, 143, 0.12);
+}
+
+/* ==================== 12. VERTICAL ZIP MONOLITH ==================== */
+[data-theme="zip-monolith"] {
+  --bg: #0c1824;
+  --bg-elevated: rgba(18, 35, 52, 0.9);
+  --bg-solid: #122334;
+  --bg-subtle: #1a3147;
+  --bg-glass: rgba(12, 24, 36, 0.86);
+  --border: rgba(152, 193, 217, 0.16);
+  --border-strong: rgba(244, 211, 94, 0.42);
+  --text: #d7e4ef;
+  --text-strong: #f5faff;
+  --muted: #8ea9c2;
+  --muted-2: #5d7a94;
+  --primary: #f4d35e;
+  --primary-ink: #0c1824;
+  --primary-hover: #f9e184;
+  --primary-soft: rgba(244, 211, 94, 0.15);
+  --primary-border: rgba(244, 211, 94, 0.45);
+  --primary-glow: 0 8px 26px rgba(244, 211, 94, 0.25);
+  --clear-bg: rgba(152, 193, 217, 0.16);
+  --clear-fg: #98c1d9;
+  --warn-bg: rgba(238, 108, 77, 0.18);
+  --warn-fg: #ee6c4d;
+  --conflict-bg: rgba(238, 108, 77, 0.22);
+  --conflict-fg: #ff8569;
+  --cited-bg: rgba(224, 251, 252, 0.14);
+  --cited-fg: #e0fbfc;
+  --track: #24405c;
+  --input-bg: #0a141f;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.56);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.74);
+  --focus-ring: 0 0 0 2.5px rgba(244, 211, 94, 0.45);
+  --aurora-1: rgba(244, 211, 94, 0.08);
+  --aurora-2: rgba(152, 193, 217, 0.1);
+  --aurora-3: rgba(238, 108, 77, 0.08);
+}
+[data-theme="zip-monolith"] body {
+  background-image: linear-gradient(90deg, transparent calc(14% - 1.5px), rgba(244, 211, 94, 0.42) 14%, transparent calc(14% + 2.5px));
+}
+[data-theme="zip-monolith"] .cand-card,
+[data-theme="zip-monolith"] .surface-card.page-card,
+[data-theme="zip-monolith"] .spotlight-card {
+  border-radius: 6px;
+  border-left: 3px solid #f4d35e;
+}
+
+/* ==================== 13. SOAK-STAIN WATERCOLOR ==================== */
+[data-theme="soak-stain-wash"] {
+  --bg: #f7f2e9;
+  --bg-elevated: rgba(255, 252, 246, 0.88);
+  --bg-solid: #fffcf6;
+  --bg-subtle: #ede3d3;
+  --bg-glass: rgba(247, 242, 233, 0.84);
+  --border: rgba(140, 108, 84, 0.16);
+  --border-strong: rgba(217, 93, 57, 0.36);
+  --text: #3d3129;
+  --text-strong: #211812;
+  --muted: #756254;
+  --muted-2: #9d897a;
+  --primary: #d95d39;
+  --primary-ink: #fffaf5;
+  --primary-hover: #be4b2a;
+  --primary-soft: rgba(217, 93, 57, 0.12);
+  --primary-border: rgba(217, 93, 57, 0.38);
+  --primary-glow: 0 10px 26px rgba(217, 93, 57, 0.22);
+  --clear-bg: rgba(31, 138, 140, 0.13);
+  --clear-fg: #1f8a8c;
+  --warn-bg: rgba(233, 196, 106, 0.26);
+  --warn-fg: #9c6e0e;
+  --conflict-bg: rgba(200, 62, 62, 0.13);
+  --conflict-fg: #b83232;
+  --cited-bg: rgba(126, 90, 155, 0.13);
+  --cited-fg: #6b4987;
+  --track: #e0d4c2;
+  --input-bg: #ffffff;
+  --shadow-sm: 0 3px 12px rgba(94, 65, 45, 0.06);
+  --shadow-md: 0 16px 38px rgba(94, 65, 45, 0.1);
+  --shadow-lg: 0 28px 66px rgba(94, 65, 45, 0.14);
+  --focus-ring: 0 0 0 2.5px rgba(31, 138, 140, 0.35);
+  --aurora-1: rgba(242, 166, 141, 0.32);
+  --aurora-2: rgba(31, 138, 140, 0.18);
+  --aurora-3: rgba(233, 196, 106, 0.28);
+}
+[data-theme="soak-stain-wash"] body {
+  background-image:
+    radial-gradient(ellipse 52% 42% at 15% 20%, rgba(242, 166, 141, 0.28), transparent 72%),
+    radial-gradient(ellipse 46% 38% at 84% 26%, rgba(31, 138, 140, 0.18), transparent 70%),
+    radial-gradient(ellipse 58% 36% at 50% 88%, rgba(233, 196, 106, 0.24), transparent 70%);
+}
+[data-theme="soak-stain-wash"] .command-box,
+[data-theme="soak-stain-wash"] .cand-card,
+[data-theme="soak-stain-wash"] .surface-card.page-card,
+[data-theme="soak-stain-wash"] .spotlight-card {
+  border-radius: 22px;
+}
+
+/* ==================== 14. OP-ART KINETIC (VASARELY ACCORDION SHIFT) ==================== */
+[data-theme="op-art-kinetic"] {
+  --bg: var(--art-op-bg, #eef5ff);
+  --bg-elevated: var(--art-op-card, rgba(250, 252, 255, 0.92));
+  --bg-solid: #ffffff;
+  --bg-subtle: rgba(17, 17, 17, 0.06);
+  --bg-glass: var(--art-op-card, rgba(250, 252, 255, 0.92));
+  --border: var(--art-op-ink, #111111);
+  --border-strong: var(--art-op-accent, #004ad8);
+  --text: var(--art-op-ink, #161822);
+  --text-strong: var(--art-op-ink, #090c18);
+  --muted: #4b5563;
+  --muted-2: #6b7280;
+  --primary: var(--art-op-accent, #004ad8);
+  --primary-ink: #ffffff;
+  --primary-hover: var(--art-op-ink, #111111);
+  --primary-soft: rgba(0, 74, 216, 0.1);
+  --primary-border: var(--art-op-accent, #004ad8);
+  --primary-glow: var(--art-shadow-x, 3px) var(--art-shadow-y, 3px) 0 var(--art-op-ink, #111111);
+  --clear-bg: rgba(0, 74, 216, 0.12);
+  --clear-fg: #004ad8;
+  --warn-bg: rgba(226, 22, 74, 0.13);
+  --warn-fg: #c91442;
+  --conflict-bg: rgba(226, 22, 74, 0.18);
+  --conflict-fg: #b91c1c;
+  --cited-bg: rgba(17, 17, 17, 0.09);
+  --cited-fg: #111111;
+  --track: #d4d4d8;
+  --input-bg: #ffffff;
+  --shadow-sm: 2px 2px 0 var(--art-op-ink, #111111);
+  --shadow-md: 4px 4px 0 var(--art-op-ink, #111111);
+  --shadow-lg: 6px 6px 0 var(--art-op-ink, #111111);
+  --focus-ring: 0 0 0 2.5px var(--art-op-accent, #004ad8);
+  --aurora-1: transparent;
+  --aurora-2: transparent;
+  --aurora-3: transparent;
+}
+[data-theme="op-art-kinetic"] .topbar {
+  border-bottom: 3px solid var(--art-op-accent, #004ad8);
+  background: var(--art-op-card, rgba(250, 252, 255, 0.92));
+}
+[data-theme="op-art-kinetic"] .command-box,
+[data-theme="op-art-kinetic"] .cand-card,
+[data-theme="op-art-kinetic"] .surface-card.page-card,
+[data-theme="op-art-kinetic"] .spotlight-card,
+[data-theme="op-art-kinetic"] .scatter-stage {
+  border: 2px solid var(--art-op-ink, #111111);
+  border-radius: 4px;
+  box-shadow: var(--art-shadow-x, 4px) var(--art-shadow-y, 4px) 0 var(--art-op-accent, #004ad8);
+}
+[data-theme="op-art-kinetic"] .brand-mark,
+[data-theme="op-art-kinetic"] .btn-primary,
+[data-theme="op-art-kinetic"] .btn-cta-inline {
+  background: var(--art-op-accent, #004ad8);
+  border-color: var(--art-op-ink, #111111);
+  color: #ffffff;
+}
+[data-theme="op-art-kinetic"] .tab-btn.active {
+  background: var(--art-op-accent, #004ad8);
+  color: #ffffff;
+}
+
+/* ==================== 15. SIMULTANEOUS PRISM (ORPHISM) ==================== */
+[data-theme="simultanism-prism"] {
+  --bg: #111326;
+  --bg-elevated: rgba(24, 27, 54, 0.88);
+  --bg-solid: #181b36;
+  --bg-subtle: #232852;
+  --bg-glass: rgba(17, 19, 38, 0.84);
+  --border: rgba(255, 190, 11, 0.22);
+  --border-strong: rgba(46, 196, 182, 0.44);
+  --text: #e0e3f5;
+  --text-strong: #ffffff;
+  --muted: #9aa2cc;
+  --muted-2: #68709e;
+  --primary: #ff6b4a;
+  --primary-ink: #111326;
+  --primary-hover: #ff8a70;
+  --primary-soft: rgba(255, 107, 74, 0.17);
+  --primary-border: rgba(255, 107, 74, 0.48);
+  --primary-glow: 0 8px 28px rgba(255, 107, 74, 0.3);
+  --clear-bg: rgba(46, 196, 182, 0.16);
+  --clear-fg: #2ec4b6;
+  --warn-bg: rgba(255, 190, 11, 0.18);
+  --warn-fg: #ffbe0b;
+  --conflict-bg: rgba(255, 0, 110, 0.2);
+  --conflict-fg: #ff4d94;
+  --cited-bg: rgba(58, 134, 255, 0.2);
+  --cited-fg: #66a3ff;
+  --track: #2e3466;
+  --input-bg: #0d0f20;
+  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.56);
+  --shadow-lg: 0 30px 76px rgba(0, 0, 0, 0.78);
+  --focus-ring: 0 0 0 2.5px rgba(255, 190, 11, 0.5);
+  --aurora-1: rgba(255, 107, 74, 0.16);
+  --aurora-2: rgba(46, 196, 182, 0.15);
+  --aurora-3: rgba(58, 134, 255, 0.16);
+}
+[data-theme="simultanism-prism"] body {
+  background-image:
+    repeating-radial-gradient(circle at 86% 18%, transparent 0, transparent 28px, rgba(255, 190, 11, 0.06) 29px, rgba(255, 190, 11, 0.06) 36px, rgba(46, 196, 182, 0.05) 37px, rgba(46, 196, 182, 0.05) 48px);
+}
+[data-theme="simultanism-prism"] .brand-mark {
+  border-radius: 50%;
+  background: conic-gradient(#ff6b4a, #ffbe0b, #2ec4b6, #3a86ff, #ff6b4a);
+  color: #111326;
+}
+
+/* ==================== 16. SYNTHETIC CUBISM ==================== */
+[data-theme="synthetic-cubism"] {
+  --bg: #eae0cc;
+  --bg-elevated: #f3ecdd;
+  --bg-solid: #f7f1e3;
+  --bg-subtle: #dcd0b8;
+  --bg-glass: rgba(234, 224, 204, 0.92);
+  --border: rgba(43, 38, 35, 0.24);
+  --border-strong: #2b2623;
+  --text: #2f2924;
+  --text-strong: #171310;
+  --muted: #665c52;
+  --muted-2: #8c8073;
+  --primary: #8c3b2b;
+  --primary-ink: #faf5eb;
+  --primary-hover: #6e2d20;
+  --primary-soft: rgba(140, 59, 43, 0.13);
+  --primary-border: rgba(140, 59, 43, 0.45);
+  --primary-glow: 3px 3px 0 #2b2623;
+  --clear-bg: rgba(53, 92, 125, 0.14);
+  --clear-fg: #355c7d;
+  --warn-bg: rgba(176, 125, 50, 0.2);
+  --warn-fg: #855a1a;
+  --conflict-bg: rgba(140, 59, 43, 0.16);
+  --conflict-fg: #8c3b2b;
+  --cited-bg: rgba(43, 38, 35, 0.12);
+  --cited-fg: #2b2623;
+  --track: #cfc2a9;
+  --input-bg: #fbf7ee;
+  --shadow-sm: 2px 3px 0 rgba(43, 38, 35, 0.22);
+  --shadow-md: 4px 5px 0 rgba(43, 38, 35, 0.28);
+  --shadow-lg: 7px 8px 0 rgba(43, 38, 35, 0.32);
+  --focus-ring: 0 0 0 2.5px rgba(53, 92, 125, 0.4);
+  --aurora-1: rgba(199, 169, 123, 0.22);
+  --aurora-2: rgba(53, 92, 125, 0.12);
+  --aurora-3: rgba(140, 59, 43, 0.1);
+}
+[data-theme="synthetic-cubism"] body {
+  background-image:
+    linear-gradient(112deg, rgba(199, 169, 123, 0.18) 0 28%, transparent 28.2%),
+    linear-gradient(248deg, rgba(53, 92, 125, 0.1) 0 22%, transparent 22.2%);
+}
+/* Synthetic Cubism: Dual-perspective overlapping papier collé card plane via ::before */
+[data-theme="synthetic-cubism"] .command-box,
+[data-theme="synthetic-cubism"] .cand-card,
+[data-theme="synthetic-cubism"] .surface-card.page-card,
+[data-theme="synthetic-cubism"] .spotlight-card {
+  border-radius: 2px;
+  border: 1.5px solid #2b2623;
+  box-shadow: var(--art-shadow-x, 5px) var(--art-shadow-y, 5px) 0 rgba(43, 38, 35, 0.34);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+[data-theme="synthetic-cubism"] .cand-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(108deg, rgba(199, 169, 123, 0.24) 0 19%, transparent 19.2%),
+    repeating-linear-gradient(-45deg, rgba(43, 38, 35, 0.04) 0 2px, transparent 2px 9px);
+  opacity: 0.7;
+}
+[data-theme="synthetic-cubism"] .cand-card:hover {
+  transform: translateY(-2px) rotate(var(--art-tilt-deg, 0.5deg));
+}
+
+[data-theme="constructivist-press"] .cand-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 #c81d11;
+}
+
+[data-theme="suprematist-void"] .cand-card {
+  border: 1px solid #111111;
+  box-shadow: none;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+[data-theme="suprematist-void"] .cand-card:hover {
+  transform: translateY(-4px) rotate(calc(var(--art-tilt-deg, 0deg) * 0.45));
+  border-color: #111111;
+  box-shadow: -6px 0 0 #b91c1c;
+}
+
+/* ==================== 17. 90s CUP JAZZ (SOLO CUP "JAZZ") ==================== */
+[data-theme="solo-jazz"] {
+  --bg: #f8fafc;
+  --bg-elevated: rgba(255, 255, 255, 0.92);
+  --bg-solid: #ffffff;
+  --bg-subtle: #edf4f7;
+  --bg-glass: rgba(248, 250, 252, 0.9);
+  --border: rgba(94, 44, 165, 0.24);
+  --border-strong: #5e2ca5;
+  --text: #1e293b;
+  --text-strong: #1e1038;
+  --muted: #526075;
+  --muted-2: #7d8da3;
+  --primary: #00a8b5;
+  --primary-ink: #ffffff;
+  --primary-hover: #008c97;
+  --primary-soft: rgba(0, 168, 181, 0.14);
+  --primary-border: #00a8b5;
+  --primary-glow: 3px 3px 0 #5e2ca5;
+  --clear-bg: rgba(0, 168, 181, 0.14);
+  --clear-fg: #00838f;
+  --warn-bg: rgba(94, 44, 165, 0.14);
+  --warn-fg: #5e2ca5;
+  --conflict-bg: rgba(219, 39, 119, 0.14);
+  --conflict-fg: #be185d;
+  --cited-bg: rgba(94, 44, 165, 0.14);
+  --cited-fg: #5e2ca5;
+  --track: #d9e6eb;
+  --input-bg: #ffffff;
+  --shadow-sm: 2px 2px 0 rgba(94, 44, 165, 0.24);
+  --shadow-md: 4px 4px 0 rgba(0, 168, 181, 0.34);
+  --shadow-lg: 6px 6px 0 rgba(94, 44, 165, 0.3);
+  --focus-ring: 0 0 0 2.5px #00a8b5;
+  --aurora-1: transparent;
+  --aurora-2: transparent;
+  --aurora-3: transparent;
+}
+[data-theme="solo-jazz"] .topbar {
+  border-bottom: 3px solid #5e2ca5;
+  box-shadow: 0 3px 0 #00a8b5;
+}
+[data-theme="solo-jazz"] .command-box,
+[data-theme="solo-jazz"] .cand-card,
+[data-theme="solo-jazz"] .surface-card.page-card,
+[data-theme="solo-jazz"] .spotlight-card,
+[data-theme="solo-jazz"] .scatter-stage {
+  border: 2px solid #5e2ca5;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 #00a8b5;
+}
+[data-theme="solo-jazz"] .brand-mark {
+  background: linear-gradient(135deg, #00a8b5 50%, #5e2ca5 50%);
+  color: #ffffff;
+}
+[data-theme="solo-jazz"] .cand-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #5e2ca5;
+}
+
+/* ==================== 18. GRID POINTILLISM (CHUCK CLOSE) ==================== */
+[data-theme="grid-pointillism"] {
+  --bg: #f4f0e8;
+  --bg-elevated: rgba(252, 249, 243, 0.92);
+  --bg-solid: #fcf9f3;
+  --bg-subtle: #e9e2d4;
+  --bg-glass: rgba(244, 240, 232, 0.9);
+  --border: rgba(29, 78, 216, 0.22);
+  --border-strong: rgba(29, 78, 216, 0.48);
+  --text: #2a2622;
+  --text-strong: #151210;
+  --muted: #5e564e;
+  --muted-2: #8a8076;
+  --primary: #1d4ed8;
+  --primary-ink: #ffffff;
+  --primary-hover: #1e40af;
+  --primary-soft: rgba(29, 78, 216, 0.12);
+  --primary-border: rgba(29, 78, 216, 0.45);
+  --primary-glow: 0 0 0 2px #d9480f;
+  --clear-bg: rgba(13, 148, 136, 0.13);
+  --clear-fg: #0f766e;
+  --warn-bg: rgba(217, 72, 15, 0.14);
+  --warn-fg: #c2410c;
+  --conflict-bg: rgba(185, 28, 28, 0.13);
+  --conflict-fg: #b91c1c;
+  --cited-bg: rgba(168, 85, 247, 0.13);
+  --cited-fg: #7e22ce;
+  --track: #dcd3c4;
+  --input-bg: #ffffff;
+  --shadow-sm: 0 1px 4px rgba(21, 18, 16, 0.08);
+  --shadow-md: 0 12px 28px rgba(21, 18, 16, 0.1);
+  --shadow-lg: 0 22px 54px rgba(21, 18, 16, 0.14);
+  --focus-ring: 0 0 0 2.5px #1d4ed8;
+  --aurora-1: transparent;
+  --aurora-2: transparent;
+  --aurora-3: transparent;
+}
+[data-theme="grid-pointillism"] .command-box,
+[data-theme="grid-pointillism"] .cand-card,
+[data-theme="grid-pointillism"] .surface-card.page-card,
+[data-theme="grid-pointillism"] .spotlight-card,
+[data-theme="grid-pointillism"] .scatter-stage {
+  border-radius: 4px;
+  border: 1.5px solid rgba(42, 38, 34, 0.34);
+  background-image:
+    radial-gradient(circle at 8px 8px, rgba(29, 78, 216, 0.055) 3px, transparent 3.5px),
+    radial-gradient(circle at 20px 20px, rgba(217, 72, 15, 0.05) 3px, transparent 3.5px);
+  background-size: 24px 24px;
+}
+/* Chuck Close studio numbered grid coordinate stamps on every paper card (A1, B1, C1...) */
+[data-theme="grid-pointillism"] .cand-card::before {
+  content: attr(data-grid-coord);
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(42, 38, 34, 0.48);
+  pointer-events: none;
+}
+
+/* ==================== 19. KINETIC MOBILE (ALEXANDER CALDER) ==================== */
+[data-theme="kinetic-mobile"] {
+  --bg: #f7f4ec;
+  --bg-elevated: rgba(255, 253, 248, 0.93);
+  --bg-solid: #fffdf8;
+  --bg-subtle: #ebe6d9;
+  --bg-glass: rgba(247, 244, 236, 0.9);
+  --border: #171717;
+  --border-strong: #111111;
+  --text: #262522;
+  --text-strong: #111111;
+  --muted: #59554d;
+  --muted-2: #857f74;
+  --primary: #e02424;
+  --primary-ink: #ffffff;
+  --primary-hover: #c11c1c;
+  --primary-soft: rgba(224, 36, 36, 0.12);
+  --primary-border: #111111;
+  --primary-glow: 0 6px 18px rgba(17, 17, 17, 0.14);
+  --clear-bg: rgba(29, 78, 216, 0.12);
+  --clear-fg: #1d4ed8;
+  --warn-bg: rgba(250, 204, 21, 0.34);
+  --warn-fg: #854d0e;
+  --conflict-bg: rgba(224, 36, 36, 0.14);
+  --conflict-fg: #b91c1c;
+  --cited-bg: rgba(17, 17, 17, 0.08);
+  --cited-fg: #111111;
+  --track: #dcd6c7;
+  --input-bg: #ffffff;
+  --shadow-sm: 0 3px 8px rgba(17, 17, 17, 0.08);
+  --shadow-md: 0 14px 32px rgba(17, 17, 17, 0.1);
+  --shadow-lg: 0 26px 60px rgba(17, 17, 17, 0.15);
+  --focus-ring: 0 0 0 2.5px #e02424;
+  --aurora-1: transparent;
+  --aurora-2: transparent;
+  --aurora-3: transparent;
+}
+[data-theme="kinetic-mobile"] .topbar {
+  border-bottom: 2px solid #111111;
+}
+[data-theme="kinetic-mobile"] .command-box,
+[data-theme="kinetic-mobile"] .cand-card,
+[data-theme="kinetic-mobile"] .surface-card.page-card,
+[data-theme="kinetic-mobile"] .spotlight-card {
+  border: 1.5px solid #111111;
+  border-radius: 20px 6px 20px 6px;
+}
+[data-theme="kinetic-mobile"] .cand-card:hover {
+  transform: translateY(-3px) rotate(var(--art-calder-sway, 0.8deg));
+}
+[data-theme="kinetic-mobile"] .brand-mark {
+  border-radius: 50% 42% 55% 40%;
+  border: 2px solid #111111;
+}
+
+/* ==================== 20. BEN-DAY POP PRINT (ROY LICHTENSTEIN) ==================== */
+[data-theme="ben-day-pop"] {
+  --bg: #fffdf2;
+  --bg-elevated: #ffffff;
+  --bg-solid: #ffffff;
+  --bg-subtle: #fff4b8;
+  --bg-glass: rgba(255, 253, 242, 0.96);
+  --border: #111111;
+  --border-strong: #000000;
+  --text: #18181b;
+  --text-strong: #000000;
+  --muted: #4b4b52;
+  --muted-2: #71717a;
+  --primary: #e11d2e;
+  --primary-ink: #ffffff;
+  --primary-hover: #b91c1c;
+  --primary-soft: #ffe01b;
+  --primary-border: #111111;
+  --primary-glow: 4px 4px 0 #111111;
+  --clear-bg: #dbeafe;
+  --clear-fg: #0057b8;
+  --warn-bg: #ffe01b;
+  --warn-fg: #111111;
+  --conflict-bg: #fee2e2;
+  --conflict-fg: #e11d2e;
+  --cited-bg: #f3f4f6;
+  --cited-fg: #111111;
+  --track: #e4e4e7;
+  --input-bg: #ffffff;
+  --shadow-sm: 3px 3px 0 #111111;
+  --shadow-md: 5px 5px 0 #111111;
+  --shadow-lg: 7px 7px 0 #111111;
+  --focus-ring: 0 0 0 3px #0057b8;
+  --aurora-1: transparent;
+  --aurora-2: transparent;
+  --aurora-3: transparent;
+}
+[data-theme="ben-day-pop"] .topbar,
+[data-theme="ben-day-pop"] .command-box,
+[data-theme="ben-day-pop"] .cand-card,
+[data-theme="ben-day-pop"] .surface-card.page-card,
+[data-theme="ben-day-pop"] .spotlight-card,
+[data-theme="ben-day-pop"] .filter-strip,
+[data-theme="ben-day-pop"] .scatter-stage,
+[data-theme="ben-day-pop"] .drawer-panel {
+  border: 2.5px solid #111111;
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 #111111;
+}
+/* Crisp Lichtenstein Ben-Day halftone corner tint + yellow comic caption bar inside cards */
+[data-theme="ben-day-pop"] .cand-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0, 87, 184, 0.16) 1.3px, transparent 1.5px);
+  background-size: 7px 7px;
+  mask-image: linear-gradient(120deg, transparent 58%, #000 100%);
+  -webkit-mask-image: linear-gradient(120deg, transparent 58%, #000 100%);
+}
+[data-theme="ben-day-pop"] .spotlight-pill,
+[data-theme="ben-day-pop"] .badge-domain {
+  background: #ffe01b;
+  color: #111111;
+  border: 1.5px solid #111111;
+  border-radius: 2px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+[data-theme="ben-day-pop"] .hero-headline {
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-shadow: 3px 3px 0 #ffe01b;
+}
+[data-theme="ben-day-pop"] .btn-primary,
+[data-theme="ben-day-pop"] .btn-cta-inline {
+  border: 2px solid #111111;
+  box-shadow: 3px 3px 0 #111111;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ==================== 21. PROTRACTOR ARCS (FRANK STELLA — MUSEUM GALLERY LINEN) ==================== */
+[data-theme="protractor-arcs"] {
+  --bg: #f6f4ee;
+  --bg-elevated: #ffffff;
+  --bg-solid: #ffffff;
+  --bg-subtle: #ece9e0;
+  --bg-glass: rgba(246, 244, 238, 0.94);
+  --border: #18181b;
+  --border-strong: #111111;
+  --text: #222328;
+  --text-strong: #0c0d10;
+  --muted: #555863;
+  --muted-2: #7b7f8c;
+  --primary: #f24524;
+  --primary-ink: #ffffff;
+  --primary-hover: #d43517;
+  --primary-soft: rgba(242, 69, 36, 0.12);
+  --primary-border: #111111;
+  --primary-glow: none;
+  --clear-bg: rgba(0, 148, 204, 0.13);
+  --clear-fg: #0077a8;
+  --warn-bg: rgba(252, 186, 10, 0.24);
+  --warn-fg: #9a6900;
+  --conflict-bg: rgba(237, 66, 143, 0.14);
+  --conflict-fg: #c2186a;
+  --cited-bg: rgba(153, 56, 199, 0.13);
+  --cited-fg: #7b2cbf;
+  --track: #dedbd2;
+  --input-bg: #ffffff;
+  --shadow-sm: none;
+  --shadow-md: 0 12px 30px rgba(17, 17, 17, 0.08);
+  --shadow-lg: 0 22px 54px rgba(17, 17, 17, 0.12);
+  --focus-ring: 0 0 0 2.5px #0094cc;
+  --aurora-1: transparent;
+  --aurora-2: transparent;
+  --aurora-3: transparent;
+}
+/* Stella's shaped-canvas semi-circular protractor corners & crisp raw-linen keylined rainbow bands */
+[data-theme="protractor-arcs"] .topbar {
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(90deg, #f24524, #fcba0a, #1ca85c, #0094cc, #9938c7, #ed428f) 1;
+}
+[data-theme="protractor-arcs"] .command-box,
+[data-theme="protractor-arcs"] .spotlight-card,
+[data-theme="protractor-arcs"] .surface-card.page-card {
+  border-radius: 28px 28px 4px 4px;
+  border: 2px solid #111111;
+  border-top: 5px solid #f24524;
+  box-shadow: inset 0 4px 0 #f6f4ee, inset 0 8px 0 #fcba0a;
+}
+[data-theme="protractor-arcs"] .cand-card {
+  border-radius: 24px 4px 24px 4px;
+  border: 1.5px solid #111111;
+  border-left: 6px solid #0094cc;
+}
+[data-theme="protractor-arcs"] .cand-card:nth-child(3n+1) { border-left-color: #f24524; }
+[data-theme="protractor-arcs"] .cand-card:nth-child(3n+2) { border-left-color: #fcba0a; }
+[data-theme="protractor-arcs"] .cand-card:nth-child(3n) { border-left-color: #9938c7; }
+
+/* ==================== 22. OPTICHROME GLITCH (FELIPE PANTONE) ==================== */
+[data-theme="subtractive-glitch"] {
+  --bg: #0a0a0c;
+  --bg-elevated: rgba(14, 14, 18, 0.88);
+  --bg-solid: #111116;
+  --bg-subtle: #1c1c24;
+  --bg-glass: rgba(10, 10, 12, 0.86);
+  --border: rgba(255, 255, 255, 0.2);
+  --border-strong: #00f0ff;
+  --text: #e4e4ec;
+  --text-strong: #ffffff;
+  --muted: #9a9aac;
+  --muted-2: #666678;
+  --primary: #00f0ff;
+  --primary-ink: #070709;
+  --primary-hover: #ff007f;
+  --primary-soft: rgba(0, 240, 255, 0.14);
+  --primary-border: #00f0ff;
+  --primary-glow: -3px 0 0 #ff007f, 3px 0 0 #ffe600;
+  --clear-bg: rgba(0, 240, 255, 0.14);
+  --clear-fg: #00f0ff;
+  --warn-bg: rgba(255, 230, 0, 0.16);
+  --warn-fg: #ffe600;
+  --conflict-bg: rgba(255, 0, 127, 0.18);
+  --conflict-fg: #ff2a94;
+  --cited-bg: rgba(255, 255, 255, 0.12);
+  --cited-fg: #ffffff;
+  --track: #262632;
+  --input-bg: #08080b;
+  --shadow-sm: -2px 0 0 rgba(0, 240, 255, 0.45), 2px 0 0 rgba(255, 0, 127, 0.45);
+  --shadow-md: -3px 0 0 rgba(0, 240, 255, 0.55), 3px 0 0 rgba(255, 0, 127, 0.55), 0 16px 40px rgba(0, 0, 0, 0.7);
+  --shadow-lg: -4px 0 0 rgba(0, 240, 255, 0.6), 4px 0 0 rgba(255, 0, 127, 0.6), 0 26px 64px rgba(0, 0, 0, 0.85);
+  --focus-ring: 0 0 0 2.5px #00f0ff;
+  --aurora-1: transparent;
+  --aurora-2: transparent;
+  --aurora-3: transparent;
+}
+[data-theme="subtractive-glitch"] .topbar {
+  border-bottom: 2px solid #ffffff;
+  box-shadow: 0 2px 0 #00f0ff, 0 4px 0 #ff007f;
+}
+[data-theme="subtractive-glitch"] .hero-headline {
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  text-shadow:
+    calc(var(--art-cmy-x, 2px) * -1) 0 0 rgba(0, 240, 255, 0.75),
+    var(--art-cmy-x, 2px) 0 0 rgba(255, 0, 127, 0.75);
+}
+[data-theme="subtractive-glitch"] .command-box,
+[data-theme="subtractive-glitch"] .cand-card,
+[data-theme="subtractive-glitch"] .surface-card.page-card,
+[data-theme="subtractive-glitch"] .spotlight-card,
+[data-theme="subtractive-glitch"] .scatter-stage {
+  border-radius: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    calc(var(--art-cmy-x, 3px) * -1) var(--art-cmy-y, 0px) 0 rgba(0, 240, 255, 0.45),
+    var(--art-cmy-x, 3px) calc(var(--art-cmy-y, 0px) * -1) 0 rgba(255, 0, 127, 0.45);
+}
+[data-theme="subtractive-glitch"] .brand-mark {
+  border-radius: 0;
+  background: linear-gradient(90deg, #00f0ff, #ff007f, #ffe600);
+  color: #070709;
+}
+
+/* ==================== BESPOKE MOVEMENT CARD-REVEAL CHOREOGRAPHY ==================== */
+/* Each movement animates publication cards into view using its own physical grammar */
+@keyframes artRevealAccordion {
+  0% { opacity: 0; transform: perspective(900px) rotateY(-46deg) translateX(-18px); }
+  100% { opacity: 1; transform: perspective(900px) rotateY(0deg) translateX(0); }
+}
+@keyframes artRevealOrthogonal {
+  0% { opacity: 0; transform: translateX(-22px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes artRevealConstructivist {
+  0% { opacity: 0; transform: translate(-26px, 14px) skewX(-5deg); }
+  100% { opacity: 1; transform: translate(0, 0) skewX(0); }
+}
+@keyframes artRevealSuprematist {
+  0% { opacity: 0; transform: translateY(20px) rotate(-2.5deg) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+}
+@keyframes artRevealRothko {
+  0% { opacity: 0; filter: blur(8px); transform: scale(0.985); }
+  100% { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+@keyframes artRevealAlbers {
+  0% { opacity: 0; transform: scale(0.88); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes artRevealFlavin {
+  0% { opacity: 0; }
+  25% { opacity: 0.75; }
+  40% { opacity: 0.18; }
+  65% { opacity: 0.92; }
+  100% { opacity: 1; }
+}
+@keyframes artRevealSoak {
+  0% { opacity: 0; transform: scale(0.95); filter: blur(4px); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+@keyframes artRevealCubist {
+  0% { opacity: 0; transform: translateX(18px) rotate(1.8deg) skewY(-1.5deg); }
+  100% { opacity: 1; transform: translateX(0) rotate(0) skewY(0); }
+}
+@keyframes artRevealGlitch {
+  0% { opacity: 0; transform: translateX(-14px) skewX(10deg); }
+  35% { opacity: 0.9; transform: translateX(8px) skewX(-6deg); }
+  70% { opacity: 0.7; transform: translateX(-3px) skewX(2deg); }
+  100% { opacity: 1; transform: translateX(0) skewX(0); }
+}
+@keyframes artRevealMobile {
+  0% { opacity: 0; transform: translateY(-16px) rotate(-3deg); }
+  60% { opacity: 1; transform: translateY(3px) rotate(1.2deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+[data-theme="op-art-kinetic"] .cand-card {
+  animation: artRevealAccordion 0.44s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(min(var(--card-i, 0), 10) * 32ms);
+}
+[data-theme="neoplastic-grid"] .cand-card,
+[data-theme="bauhaus-functional"] .cand-card,
+[data-theme="industrial-minimal"] .cand-card,
+[data-theme="hard-edge-signal"] .cand-card,
+[data-theme="grid-pointillism"] .cand-card {
+  animation: artRevealOrthogonal 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(min(var(--card-i, 0), 10) * 28ms);
+}
+[data-theme="constructivist-press"] .cand-card,
+[data-theme="solo-jazz"] .cand-card,
+[data-theme="ben-day-pop"] .cand-card {
+  animation: artRevealConstructivist 0.34s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(min(var(--card-i, 0), 10) * 28ms);
+}
+[data-theme="kinetic-mobile"] .cand-card {
+  animation: artRevealMobile 0.56s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(min(var(--card-i, 0), 10) * 38ms);
+}
+[data-theme="protractor-arcs"] .cand-card,
+[data-theme="suprematist-void"] .cand-card,
+[data-theme="lyrical-geometry"] .cand-card,
+[data-theme="simultanism-prism"] .cand-card {
+  animation: artRevealSuprematist 0.48s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(min(var(--card-i, 0), 10) * 36ms);
+}
+[data-theme="subtractive-glitch"] .cand-card {
+  animation: artRevealGlitch 0.32s steps(4, end) backwards;
+  animation-delay: calc(min(var(--card-i, 0), 10) * 26ms);
+}
+[data-theme="luminous-field"] .cand-card,
+[data-theme="zip-monolith"] .cand-card,
+[data-theme="quiet-grid"] .cand-card {
+  animation: artRevealRothko 0.62s ease backwards;
+  animation-delay: calc(min(var(--card-i, 0), 10) * 42ms);
+}
+[data-theme="chromatic-square"] .cand-card {
+  animation: artRevealAlbers 0.38s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(min(var(--card-i, 0), 10) * 30ms);
+}
+[data-theme="fluorescent-minimal"] .cand-card {
+  animation: artRevealFlavin 0.42s linear backwards;
+  animation-delay: calc(min(var(--card-i, 0), 10) * 35ms);
+}
+[data-theme="soak-stain-wash"] .cand-card {
+  animation: artRevealSoak 0.54s ease-out backwards;
+  animation-delay: calc(min(var(--card-i, 0), 10) * 38ms);
+}
+[data-theme="synthetic-cubism"] .cand-card {
+  animation: artRevealCubist 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(min(var(--card-i, 0), 10) * 32ms);
+}
+
+/* ==================== LIVE INTERACTIVE ART STYLE AFFORDANCE PILL ==================== */
+.art-hint-pill {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px 7px 14px;
+  border-radius: 999px;
+  background: var(--bg-solid);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  font-size: 11.5px;
+  color: var(--text);
+  max-width: min(460px, calc(100vw - 40px));
+}
+.art-hint-pill strong {
+  color: var(--text-strong);
+  font-weight: 700;
+}
+.art-hint-pill .art-hint-sep {
+  opacity: 0.4;
+}
+.art-hint-next {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-strong);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.art-hint-next:hover {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--primary);
+}
+@media (max-width: 720px) {
+  .art-hint-pill { display: none; }
+}
+
+/* ==================== ART STYLES GALLERY DRAWER UI ==================== */
+body.has-results #art-backdrop-canvas {
+  opacity: 0.42;
+}
+
+.styles-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.styles-trigger-btn:hover {
+  border-color: var(--primary-border);
+  transform: translateY(-1px);
+}
+.styles-trigger-btn.is-art-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+[data-theme="light"] .styles-trigger-btn.is-art-active,
+[data-theme="neoplastic-grid"] .styles-trigger-btn.is-art-active,
+[data-theme="suprematist-void"] .styles-trigger-btn.is-art-active,
+[data-theme="op-art-kinetic"] .styles-trigger-btn.is-art-active {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.drawer-panel-wide {
+  width: min(560px, 95vw);
+}
+
+.style-group-block {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.style-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.art-style-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.art-style-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+.art-style-card.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1.5px var(--primary);
+  background: var(--bg-elevated);
+}
+
+.art-style-preview {
+  width: 100%;
+  height: 44px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(127, 127, 127, 0.25);
+  display: flex;
+}
+.art-style-preview span {
+  flex: 1;
+  height: 100%;
+}
+.art-style-preview span:first-child { flex: 2.2; }
+
+.art-style-meta strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text-strong);
+  line-height: 1.2;
+}
+.art-style-meta small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+  .style-gallery-grid { grid-template-columns: 1fr; }
+}
